@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CET 301 Final Çalışma Sayfası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F6FA; --surface: #FFFFFF; --ink: #1D1A33; --muted: #5D5A78; --line: #DDDCEA;
+  --accent: #512BD4; --accent-ink: #FFFFFF; --accent-soft: #ECE7FD;
+  --ok: #0B7A5B; --ok-soft: #E2F4EE; --bad: #B42318; --bad-soft: #FCE8E6;
+  --code-bg: #EEEDF7; --code-ink: #2A2650; --kw: #512BD4; --str: #0B7A5B; --num: #B4540A; --com: #7F7C99; --typ: #1F5FBF;
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14122A; --surface: #1D1A38; --ink: #EEECFA; --muted: #A8A5C8; --line: #34305A;
+    --accent: #A28BFF; --accent-ink: #14122A; --accent-soft: #2A2452;
+    --ok: #4CC9A0; --ok-soft: #173A33; --bad: #FF8A7A; --bad-soft: #3D1E26;
+    --code-bg: #100E22; --code-ink: #DCD8F5; --kw: #B9A6FF; --str: #6FD7B1; --num: #F2B36B; --com: #807CA6; --typ: #84B6FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14122A; --surface: #1D1A38; --ink: #EEECFA; --muted: #A8A5C8; --line: #34305A;
+  --accent: #A28BFF; --accent-ink: #14122A; --accent-soft: #2A2452;
+  --ok: #4CC9A0; --ok-soft: #173A33; --bad: #FF8A7A; --bad-soft: #3D1E26;
+  --code-bg: #100E22; --code-ink: #DCD8F5; --kw: #B9A6FF; --str: #6FD7B1; --num: #F2B36B; --com: #807CA6; --typ: #84B6FF;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+aside { border-right: 1px solid var(--line); padding: 28px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; line-height: 1.15; margin: 0 0 4px; }
+.brand-sub { color: var(--muted); font-size: .9rem; margin: 0 0 24px; }
+.weeks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.weeks a { display: grid; grid-template-columns: 30px 1fr; gap: 6px; align-items: baseline; padding: 9px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.weeks a:hover { background: var(--accent-soft); }
+.weeks a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.weeks .n { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; }
+.weeks .t { font-size: .95rem; line-height: 1.3; }
+.weeks .p { grid-column: 2; font-size: .8rem; opacity: .8; }
+.side-foot { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.ghost { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; text-align: left; font-size: .9rem; color: var(--muted); }
+.ghost:hover { border-color: var(--accent); color: var(--ink); }
+
+main { padding: 40px 32px 80px; max-width: 820px; width: 100%; }
+.week-num { font-family: var(--font-head); font-weight: 700; font-size: clamp(4rem, 12vw, 7.5rem); line-height: .85; color: var(--accent); margin: 0; letter-spacing: -.03em; }
+h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; margin: 10px 0 8px; letter-spacing: -.01em; }
+.lead { color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 28px; overflow-x: auto; }
+.tabs button { background: none; border: none; padding: 10px 14px; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+
+.summary { margin: 0; padding-left: 1.2em; max-width: 68ch; }
+.summary li { margin-bottom: 10px; }
+.summary li::marker { color: var(--accent); }
+
+pre.code { background: var(--code-bg); color: var(--code-ink); font-family: var(--font-code); font-size: .88rem; line-height: 1.6; padding: 16px 18px; border-radius: 10px; margin: 0; overflow-x: auto; white-space: pre; }
+code { font-family: var(--font-code); font-size: .9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.kw { color: var(--kw); font-weight: 600; } .str { color: var(--str); } .num { color: var(--num); } .com { color: var(--com); font-style: italic; } .typ { color: var(--typ); }
+
+.q { border-top: 1px solid var(--line); padding: 28px 0; }
+.q:first-of-type { border-top: none; padding-top: 0; }
+.q-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 12px; }
+.q-title { font-weight: 700; margin: 0; }
+.q-tag { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.q .code { margin-bottom: 14px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.opt { text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; font-family: var(--font-code); font-size: .88rem; line-height: 1.45; white-space: pre-wrap; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.dim { opacity: .55; }
+.console { margin-top: 14px; border-left: 4px solid var(--ok); background: var(--surface); border-radius: 0 8px 8px 0; padding: 12px 16px; }
+.console.miss { border-left-color: var(--bad); }
+.console .verdict { font-weight: 700; margin: 0 0 6px; }
+.console.miss .verdict { color: var(--bad); }
+.console:not(.miss) .verdict { color: var(--ok); }
+.console .out { font-family: var(--font-code); font-size: .88rem; background: var(--code-bg); padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; margin: 0 0 8px; }
+.console p { margin: 0; }
+.retry { margin-top: 10px; background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; font-size: .92rem; }
+
+.task-body { margin: 0 0 12px; max-width: 68ch; }
+textarea { width: 100%; min-height: 150px; resize: vertical; background: var(--code-bg); color: var(--code-ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; font-family: var(--font-code); font-size: .88rem; line-height: 1.6; }
+textarea:focus { border-color: var(--accent); outline: none; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.btn { background: var(--accent); color: var(--accent-ink); border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-weight: 700; }
+.btn.sec { background: none; color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; }
+.btn.sec:hover { border-color: var(--accent); }
+.hint { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin: 8px 0; max-width: 68ch; }
+.sol-note { color: var(--muted); font-size: .92rem; margin: 10px 0 0; max-width: 68ch; }
+
+.lesson h2 { font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin: 40px 0 10px; }
+.lesson h2:first-child { margin-top: 0; }
+.lesson p, .lesson ul { max-width: 68ch; margin: 0 0 14px; }
+.lesson ul { padding-left: 1.2em; }
+.lesson li { margin-bottom: 6px; }
+.lesson li::marker { color: var(--accent); }
+.lesson pre.code { margin: 14px 0 18px; }
+.tip { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0 18px; max-width: 68ch; }
+.tip strong { color: var(--accent); }
+.tbl-wrap { overflow-x: auto; margin: 14px 0 18px; }
+table { border-collapse: collapse; font-size: .93rem; min-width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; border-bottom-width: 2px; }
+.recap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-top: 44px; }
+.recap h2 { margin-top: 0; }
+.recap ul { margin-bottom: 0; }
+.mixed-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; }
+.score { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; }
+.from { font-size: .8rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 18px 16px 12px; }
+  .brand-sub { margin-bottom: 12px; }
+  .weeks { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+  .weeks a { grid-template-columns: auto; padding: 8px 12px; border: 1px solid var(--line); white-space: nowrap; }
+  .weeks .t, .weeks .p { display: none; }
+  .weeks .n::after { content: attr(data-short); font-family: var(--font-body); font-weight: 400; font-size: .85rem; margin-left: 6px; }
+  .side-foot { flex-direction: row; margin-top: 10px; }
+  main { padding: 24px 16px 60px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .console { animation: run .22s ease-out; }
+  @keyframes run { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <p class="brand">CET 301<br>final çalışması</p>
+    <p class="brand-sub">Hafta 1–7, kod okuma ve kod yazma</p>
+    <ul class="weeks" id="weeks"></ul>
+    <div class="side-foot">
+      <button class="ghost" id="theme">Temayı değiştir</button>
+      <button class="ghost" id="reset">İlerlemeyi sıfırla</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+const WEEKS = [
+{
+  title: "Programlama, .NET ve C#", short: "C# temelleri",
+  lead: "C# derlenen, statik tipli ve managed bir dil. .NET ise dil değil platform.",
+  summary: [
+    "Kaynak kod Roslyn ile IL’e (.dll) derlenir, JIT ya da AOT ile makine koduna çevrilir. iOS JIT’e izin vermediği için orada AOT zorunlu.",
+    "Value type veriyi tutar ve atamada kopyalanır (int, double, bool, struct, DateTime). Reference type adresi tutar ve atamada paylaşılır (array, class, List).",
+    "<code>string</code> reference type ama immutable. <code>s.ToUpper();</code> tek başına hiçbir şeyi değiştirmez.",
+    "<code>var</code> dinamik değil; tip derleme anında sağ taraftan çıkarılır ve sabit kalır.",
+    "<code>7 / 2 == 3</code> (integer division). Cast keser, <code>Convert</code> yuvarlar. Kullanıcı girdisinde <code>int.Parse</code> değil <code>TryParse</code>.",
+    "Argümanlar her zaman by value geçer. Array verirsen referansın kopyası gider, method içeriği değiştirebilir."
+  ],
+  qs: [
+    { t: "Ne yazdırır?", code: `int a = 7, b = 2;
+Console.WriteLine(a / b);
+Console.WriteLine(a / (double)b);`, opts: ["3\n3.5", "3.5\n3.5", "3\n3", "4\n3.5"], a: 0, out: "3\n3.5",
+      why: "İki int bölünürse sonuç int olur ve ondalık kısım atılır. Biri double’a cast edilince bölme double yapılır." },
+    { t: "Ne yazdırır?", code: `int[] x = { 1, 2, 3 };
+int[] y = x;
+y[0] = 99;
+Console.WriteLine(x[0]);`, opts: ["1", "99", "0", "Derleme hatası"], a: 1, out: "99",
+      why: "Array reference type. y = x kopya değil, ikisi aynı diziyi gösteriyor." },
+    { t: "Ne yazdırır?", code: `string s = "ali";
+s.ToUpper();
+Console.WriteLine(s);`, opts: ["ALI", "ali", "Ali", "Derleme hatası"], a: 1, out: "ali",
+      why: "String immutable. ToUpper yeni bir string döndürür ama sonuç bir değişkene atanmadığı için kayboluyor. Doğrusu s = s.ToUpper();" },
+    { t: "Ne yazdırır?", code: `Console.WriteLine((int)3.9);
+Console.WriteLine(Convert.ToInt32(3.9));`, opts: ["3\n3", "4\n4", "3\n4", "4\n3"], a: 2, out: "3\n4",
+      why: "Cast ondalık kısmı keser (truncate). Convert.ToInt32 en yakın tam sayıya yuvarlar." },
+    { t: "Ne olur?", code: `var total;
+total = 5;`, opts: ["total int olur", "total object olur", "Derleme hatası", "Çalışırken hata"], a: 2, out: "error CS0818: Implicitly-typed variables must be initialized",
+      why: "var tipi sağ taraftan çıkarır. Sağ taraf yoksa derleyici tipi bilemez." }
+  ],
+  tasks: [
+    { t: "Harf notu", body: "Kullanıcıdan bir not oku. Sayı değilse veya 0–100 dışındaysa uyarı yaz. Değilse switch expression ile harf notunu yazdır: 90+ AA, 80+ BA, 70+ BB, 60+ CB, altı FF.",
+      hint: "Önce TryParse, sonra aralık kontrolü (guard), sonra switch expression. switch’te _ ile varsayılan dalı unutma.",
+      sol: `Console.Write("Not: ");
+string? input = Console.ReadLine();
+
+if (!int.TryParse(input, out int grade) || grade < 0 || grade > 100)
+{
+    Console.WriteLine("0 ile 100 arasında bir sayı gir.");
+    return;
+}
+
+string letter = grade switch
+{
+    >= 90 => "AA",
+    >= 80 => "BA",
+    >= 70 => "BB",
+    >= 60 => "CB",
+    _ => "FF"
+};
+Console.WriteLine($"Harf notu: {letter}");`,
+      note: "Hoca kuralı: insanın yazdığı hiçbir şeye int.Parse kullanma. Sıralama önemli: >= 90 kontrolü en üstte olmalı." },
+    { t: "Ortalama metodu", body: "int dizisi alan ve ortalamayı double olarak döndüren Average adında bir metot yaz. Dizi boşsa 0 döndürsün.",
+      hint: "Integer division tuzağına düşmemek için toplamı double’a çevirmeyi unutma.",
+      sol: `static double Average(int[] grades)
+{
+    if (grades.Length == 0)
+        return 0;
+
+    int sum = 0;
+    foreach (int g in grades)
+        sum += g;
+
+    return (double)sum / grades.Length;
+}`,
+      note: "(double) cast’i olmasa {70, 75} için 72.5 yerine 72 dönerdi. Length array’de property, metot değil." }
+  ]
+},
+{
+  title: "Koleksiyonlar, null ve exceptions", short: "Koleksiyonlar",
+  lead: "Doğru koleksiyon, hangi işlemin hızlı olacağını seçmek demek. Beklenen durum bir if, istisnai durum bir throw.",
+  summary: [
+    "<code>List&lt;T&gt;</code> sıra ve indeks için, <code>Dictionary&lt;K,V&gt;</code> anahtarla O(1) arama için, <code>HashSet&lt;T&gt;</code> “bunu gördüm mü” için. Ayrıca <code>Queue</code> (FIFO) ve <code>Stack</code> (LIFO) var.",
+    "<code>d[\"x\"] = 5</code> ekler ya da üzerine yazar. <code>Add</code> anahtar varsa exception atar. Olmayan anahtarı okumak <code>KeyNotFoundException</code>, güvenli okuma <code>TryGetValue</code>.",
+    "Null operatörleri: <code>?.</code> null ise null döner, <code>??</code> null ise sağdakini kullanır, <code>??=</code> sadece null ise atar. <code>!</code> sadece uyarıyı susturur, çökmeyi engellemez.",
+    "<code>catch</code> blokları en spesifikten genele sıralanır. <code>finally</code> her durumda çalışır. <code>throw;</code> stack trace’i korur, <code>throw ex;</code> sıfırlar.",
+    "<code>foreach</code> içinde koleksiyonu değiştirmek <code>InvalidOperationException</code> verir.",
+    "Döngüde string birleştirirken <code>StringBuilder</code> kullan. Dosya ve bağlantı gibi kaynaklar için <code>using</code> kullan, çünkü GC bunları kapatmaz."
+  ],
+  qs: [
+    { t: "Ne yazdırır?", code: `var d = new Dictionary<string, int>();
+d["ada"] = 1;
+d["ada"] = 5;
+Console.WriteLine(d["ada"]);`, opts: ["1", "5", "6", "ArgumentException"], a: 1, out: "5",
+      why: "İndeksleyici ile atama anahtar varsa üzerine yazar. Add kullanılsaydı ikinci satır ArgumentException atardı." },
+    { t: "Ne yazdırır?", code: `string? name = null;
+Console.WriteLine(name?.Length ?? -1);`, opts: ["0", "-1", "null", "NullReferenceException"], a: 1, out: "-1",
+      why: "name null olduğu için name?.Length null döner, ?? de bu durumda -1’i kullanır." },
+    { t: "Ne olur?", code: `var list = new List<int> { 1, 2, 3, 4 };
+foreach (int n in list)
+    if (n % 2 == 0) list.Remove(n);`, opts: ["list = {1, 3}", "list = {1, 3, 4}", "InvalidOperationException", "Derleme hatası"], a: 2, out: "System.InvalidOperationException: Collection was modified",
+      why: "foreach sırasında koleksiyon değiştirilemez. Çözüm: geriye doğru for döngüsü ya da list.RemoveAll(n => n % 2 == 0)." },
+    { t: "Ne yazdırır?", code: `try
+{
+    int x = int.Parse("abc");
+    Console.WriteLine("A");
+}
+catch (FormatException) { Console.WriteLine("F"); }
+finally { Console.WriteLine("Son"); }`, opts: ["A\nSon", "F\nSon", "F", "A\nF\nSon"], a: 1, out: "F\nSon",
+      why: "Parse exception atınca try’daki kalan satır atlanır. Eşleşen catch çalışır, finally de her durumda çalışır." },
+    { t: "Ne yazdırır?", code: `var seen = new HashSet<string>();
+seen.Add("ada");
+seen.Add("bora");
+bool added = seen.Add("ada");
+Console.WriteLine($"{seen.Count} {added}");`, opts: ["3 True", "2 False", "2 True", "3 False"], a: 1, out: "2 False",
+      why: "HashSet tekrar kabul etmez. Add zaten varsa false döner ve eleman eklenmez." }
+  ],
+  tasks: [
+    { t: "Kelime sayacı", body: "Bir cümledeki her kelimenin kaç kez geçtiğini Dictionary ile say ve yazdır. Büyük/küçük harf fark etmesin.",
+      hint: "Accumulate pattern: anahtar yoksa 0 ata, sonra 1 artır. Ya da TryGetValue kullan.",
+      sol: `string text = "Ada okul Ada ders okul Ada";
+var counts = new Dictionary<string, int>();
+
+foreach (string raw in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+{
+    string word = raw.ToLower();
+    if (!counts.ContainsKey(word))
+        counts[word] = 0;
+    counts[word]++;
+}
+
+foreach (var pair in counts)
+    Console.WriteLine($"{pair.Key}: {pair.Value}");`,
+      note: "Dictionary sıra garantisi vermez. Sıralı çıktı istenirse counts.OrderBy(p => p.Key) kullanılır." },
+    { t: "Güvenli CSV satırı", body: "\"Ada,85\" biçimindeki bir satırı ayrıştıran TryParseLine(string line, out string name, out int grade) metodunu yaz. Alan sayısı 2 değilse ya da not sayı değilse false döndürsün, exception atmasın.",
+      hint: "out parametrelerine her yoldan bir değer atanmak zorunda. Split, Trim, alan sayısı kontrolü, TryParse.",
+      sol: `static bool TryParseLine(string line, out string name, out int grade)
+{
+    name = "";
+    grade = 0;
+
+    string[] parts = line.Split(',');
+    if (parts.Length != 2)
+        return false;
+
+    name = parts[0].Trim();
+    if (name.Length == 0)
+        return false;
+
+    return int.TryParse(parts[1].Trim(), out grade);
+}`,
+      note: "Bu Try pattern’i: bozuk satır beklenen bir durum olduğu için exception yerine bool dönüyoruz." }
+  ]
+},
+{
+  title: "OOP ve LINQ", short: "OOP ve LINQ",
+  lead: "Nesne veriyi ve kurallarını bir arada tutar. Dersin omurgası: class’a değil interface’e bağımlı ol.",
+  summary: [
+    "Dört sütun: abstraction (nasıl yapıldığını gizle), encapsulation (nesne kendi verisini korur), inheritance (“is a kind of”), polymorphism (tek çağrı, her tipe uygun davranış).",
+    "Invariant’ı constructor korur, nesne asla yarım oluşmaz. Field private olur, dışarıya property ile açılır. Public field yapılmaz.",
+    "<code>virtual</code> alt sınıf değiştirebilir demek, <code>override</code> değiştirir, <code>abstract</code> gövde vermez ve alt sınıfı zorunlu kılar, <code>sealed</code> kalıtımı durdurur. C#’ta tek base class var.",
+    "Interface bir sözleşmedir: field ve constructor yok, birden fazla uygulanabilir. Composition (“has a”) kalıtımdan önce gelir: Quiz bir IScoringStrategy’ye sahiptir.",
+    "Class için <code>==</code> referans karşılaştırır. <code>record</code> değer karşılaştırır ve <code>with</code> ile kopyalanır.",
+    "LINQ’de Where, Select ve OrderBy tembeldir (deferred). Count, Sum, First ve ToList hemen çalışır."
+  ],
+  qs: [
+    { t: "Ne yazdırır?", code: `class Student
+{
+    public string No { get; }
+    public Student(string no) { No = no; }
+}
+var a = new Student("1");
+var b = new Student("1");
+Console.WriteLine(a == b);`, opts: ["True", "False", "Derleme hatası", "NullReferenceException"], a: 1, out: "False",
+      why: "Class’ta == varsayılan olarak aynı nesne mi diye bakar (reference equality). record Student(string No) olsaydı True yazardı." },
+    { t: "Ne yazdırır?", code: `var grades = new List<int> { 50, 70 };
+var passed = grades.Where(g => g >= 60);
+grades.Add(90);
+Console.WriteLine(passed.Count());`, opts: ["1", "2", "3", "0"], a: 1, out: "2",
+      why: "Deferred execution: Where bir tarif oluşturur ve Count çağrılana kadar çalışmaz. O anda liste 50, 70, 90 olduğu için 70 ve 90 sayılır." },
+    { t: "Ne yazdırır?", code: `abstract class Shape
+{
+    public abstract string Name();
+    public string Describe() => $"Ben bir {Name()}";
+}
+class Square : Shape
+{
+    public override string Name() => "kare";
+}
+Shape s = new Square();
+Console.WriteLine(s.Describe());`, opts: ["Ben bir Shape", "Ben bir kare", "Derleme hatası: abstract class", "Ben bir "], a: 1, out: "Ben bir kare",
+      why: "Polymorphism: değişkenin tipi Shape olsa da çalışma anında nesnenin gerçek tipi olan Square’in Name metodu çağrılır." },
+    { t: "Ne yazdırır?", code: `var r = new[] { 3, 1, 2 }
+    .OrderBy(x => x)
+    .Select(x => x * 10)
+    .First();
+Console.WriteLine(r);`, opts: ["30", "10", "1", "60"], a: 1, out: "10",
+      why: "Sıralama 1, 2, 3 verir. Select her elemanı 10 ile çarpar, First ilkini (10) alır." },
+    { t: "Hangisi doğru tasarım?", code: `// Quiz'in puanlama kuralı değişebilmeli
+// (düz puan, yanlış götürür, süreli...)`, opts: ["class TimedQuiz : Quiz", "Quiz(IScoringStrategy scoring)", "Quiz içinde if (type == \"timed\")", "static class Scoring"], a: 1, out: "Composition + dependency inversion",
+      why: "Quiz bir stratejiye sahiptir (has a). Yeni bir kural eklemek yeni bir class eklemek demektir ve çalışma anında değiştirilebilir. Kalıtım ağaçları kombinasyonlarda patlar." }
+  ],
+  tasks: [
+    { t: "Soru hiyerarşisi", body: "Text property’si ve abstract bool Check(string answer) metodu olan bir Question yaz. Text boşsa constructor ArgumentException atsın. Ondan türeyen TrueFalseQuestion, “dogru” ya da “yanlis” cevabını kontrol etsin.",
+      hint: "Alt sınıf base constructor’ı : base(text) ile çağırır. Override imzası birebir aynı olmalı.",
+      sol: `public abstract class Question
+{
+    public string Text { get; }
+
+    protected Question(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            throw new ArgumentException("Soru metni boş olamaz.", nameof(text));
+        Text = text;
+    }
+
+    public abstract bool Check(string answer);
+}
+
+public class TrueFalseQuestion : Question
+{
+    public bool Correct { get; }
+
+    public TrueFalseQuestion(string text, bool correct) : base(text)
+    {
+        Correct = correct;
+    }
+
+    public override bool Check(string answer)
+    {
+        string a = answer.Trim().ToLower();
+        return Correct ? a == "dogru" : a == "yanlis";
+    }
+}`,
+      note: "Constructor’ın protected olması: abstract class zaten new’lenemez, constructor’ı sadece alt sınıflar çağırır." },
+    { t: "Ders ortalamaları", body: "(Course, Grade) record’larından oluşan bir listeden ders başına ortalamayı hesapla ve ders adına göre sıralı yazdır.",
+      hint: "GroupBy → Select ile anonymous type → OrderBy. Grubun anahtarı g.Key.",
+      sol: `record Row(string Course, int Grade);
+
+var rows = new List<Row>
+{
+    new("CET301", 80), new("CET301", 90), new("MATH101", 70)
+};
+
+var summary = rows
+    .GroupBy(r => r.Course)
+    .Select(g => new { Course = g.Key, Avg = g.Average(r => r.Grade) })
+    .OrderBy(x => x.Course);
+
+foreach (var s in summary)
+    Console.WriteLine($"{s.Course}: {s.Avg:F1}");`,
+      note: "Çıktı: CET301: 85.0 ve MATH101: 70.0. foreach sorguyu çalıştıran andır (deferred)." }
+  ]
+},
+{
+  title: "Git, GitHub ve MAUI’ye giriş", short: "Git ve MAUI",
+  lead: "Git dosyaları üç alan arasında taşır. MAUI’de akışı sen değil framework yönetir ve senin metotlarını çağırır.",
+  summary: [
+    "Working tree → <code>git add</code> → staging → <code>git commit</code> → repository → <code>git push</code> → GitHub. Commit bir snapshot’tır, diff değil.",
+    "Zaten track edilen bir dosyayı .gitignore durdurmaz: <code>git rm -r --cached bin obj</code>. Push edilmiş hatalı commit için <code>git revert</code> kullanılır.",
+    "Branch bir commit’e yapıştırılmış nottur, kopya değil. Conflict bir soru gibidir: işaretleri sil, doğru satırı yaz, add ve commit yap.",
+    "MAUI: tek proje, gerçek native kontroller. Her kontrolün handler’ı platformun kendi kontrolünü oluşturur (Android’de AppCompatButton, iOS’ta UIButton).",
+    "Giriş noktası <code>MauiProgram.cs</code>. <code>.xaml</code> ve <code>.xaml.cs</code> tek bir partial class’ın iki yarısıdır. <code>InitializeComponent()</code>’ten önce kontrollere dokunulmaz.",
+    "Event loop’u bloklama. Uzun süren bir handler arayüzü dondurur."
+  ],
+  qs: [
+    { t: "Ne yaparsın?", code: `# bin/ klasörünü .gitignore'a ekledim
+# ama git status hâlâ bin/ altındaki
+# değişiklikleri gösteriyor`, opts: ["git reset --hard", "git rm -r --cached bin", ".gitignore'ı sil ve yeniden yaz", "git restore bin"], a: 1, out: "git rm -r --cached bin\ngit commit -m \"Stop tracking bin\"",
+      why: "Git sadece hiç track etmediği dosyaları yok sayar. --cached, dosyayı diskten değil sadece takipten çıkarır." },
+    { t: "Ne yaparsın?", code: `# Hatalı bir commit'i main'e push ettim,
+# arkadaşlarım da pull yaptı`, opts: ["git commit --amend", "git revert <hash>", "git reset --hard HEAD~1 ve push --force", "git restore ."], a: 1, out: "git revert <hash>",
+      why: "Paylaşılmış geçmiş yeniden yazılmaz. revert, hatalı commit’i geri alan yeni bir commit oluşturur." },
+    { t: "Ne olur?", code: `public MainPage()
+{
+    NameEntry.Text = "Ada";
+    InitializeComponent();
+}`, opts: ["Entry'de Ada yazar", "NullReferenceException", "Derleme hatası", "Hiçbir şey olmaz"], a: 1, out: "System.NullReferenceException",
+      why: "Kontrolleri XAML’dan üretilen InitializeComponent oluşturur. Ondan önce NameEntry field’ı null." },
+    { t: "Doğru olan hangisi?", code: `<Button Text="Kaydet" />
+// Android'de çalışınca bu buton...`, opts: ["MAUI'nin kendi çizdiği bir buton olur", "Bir WebView içinde HTML butonu olur", "Handler sayesinde native Android butonu olur", "Flutter motoruyla çizilir"], a: 2, out: "Handler → AppCompatButton",
+      why: "MAUI native kontrolleri kullanır. Kendi pikselini çizen Flutter’dır, web kabuğu kullanan Ionic ve Electron’dur." },
+    { t: "Build sonucu?", code: `<!-- MainPage.xaml -->
+<Button Text="Tıkla" Clicked="OnSaveClicked" />
+
+// MainPage.xaml.cs içinde OnSaveClicked yok`, opts: ["Uygulama açılır, tıklayınca çöker", "Build hatası", "Buton görünmez", "Uyarı verir, çalışır"], a: 1, out: "error: 'MainPage' does not contain a definition for 'OnSaveClicked'",
+      why: "XAML çalışma anında yorumlanmaz, derlenir. Bu yüzden eksik handler bir build hatasıdır." }
+  ],
+  tasks: [
+    { t: "Branch akışı", body: "fix/csv-crash adında bir branch aç, değişikliği commit’le, main’e merge et, branch’i sil ve push et. Komutları sırayla yaz.",
+      hint: "switch -c yeni branch açar ve ona geçer. Merge yapmadan önce main’e geri dön.",
+      sol: `git switch -c fix/csv-crash
+# ... dosyayı düzelt ...
+git status
+git add GradeReader.cs
+git commit -m "Fix crash on empty CSV line"
+
+git switch main
+git merge fix/csv-crash
+git branch -d fix/csv-crash
+git push`,
+      note: "Commit mesajı emir kipinde ve ~50 karakterde olmalı. git status’u add’den önce çalıştırmak alışkanlık olmalı." },
+    { t: "Sayaç sayfası", body: "Bir Label ve bir Button’dan oluşan bir sayfa yaz. Butona her basıldığında sayaç artsın ve Label “3 kez tıklandı” göstersin.",
+      hint: "Sayı local değişkende değil field’da yaşamalı. Label’a C#’tan erişebilmek için x:Name lazım.",
+      lang: "xaml",
+      sol: `<!-- MainPage.xaml -->
+<VerticalStackLayout Padding="30" Spacing="20">
+    <Label x:Name="CountLabel" Text="Henüz tıklanmadı" />
+    <Button Text="Tıkla" Clicked="OnCounterClicked" />
+</VerticalStackLayout>
+
+// MainPage.xaml.cs
+public partial class MainPage : ContentPage
+{
+    private int _count;
+
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private void OnCounterClicked(object sender, EventArgs e)
+    {
+        _count++;
+        CountLabel.Text = $"{_count} kez tıklandı";
+    }
+}`,
+      note: "Handler imzası sabittir: (object sender, EventArgs e). _count handler içinde tanımlansaydı her tıklamada sıfırlanırdı." }
+  ]
+},
+{
+  title: "XAML, layout ve events", short: "XAML ve layout",
+  lead: "Her tag bir class, her attribute bir property. Grid neredeyse her layout işini görür.",
+  summary: [
+    "Type converter metni tipe çevirir (<code>\"18\"</code> → double, <code>\"#512BD4\"</code> → Color). <code>x:Class</code>, <code>x:Name</code>, <code>x:Key</code> ve <code>x:DataType</code> direktiflerinin her birinin tek bir işi var.",
+    "Attached property: <code>Grid.Row</code> çocuk üzerinde yazılır ama onu parent (Grid) okur.",
+    "Measure → Arrange → Render: pozisyonu parent belirler. Bu yüzden <code>WidthRequest</code> emir değil, istek. Kontrollerin çoğunda varsayılan değer Fill.",
+    "Grid boyutları: <code>Auto</code> içeriği kadar, <code>*</code> kalan alanı paylaşır, sayı sabit genişlik demek. En faydalı satır: <code>RowDefinitions=\"Auto, *, Auto\"</code>.",
+    "Margin kontrolün dışındaki boşluk, Padding container’ın içindeki boşluk. Frame artık obsolete, yerine Border kullanılır.",
+    "On buton tek bir handler’a bağlanabilir, hangisinin tıklandığı <code>sender</code>’dan anlaşılır. Hex renk kodu sadece ResourceDictionary’de olur. Light ve dark için AppThemeBinding kullanılır."
+  ],
+  qs: [
+    { t: "Ekranda ne görürsün?", lang: "xaml", code: `<Grid RowDefinitions="Auto, *, Auto">
+    <Label Text="Başlık" />
+    <CollectionView />
+    <Button Text="Ekle" />
+</Grid>`, opts: ["Üç satır alt alta", "Üçü de 0. satırda üst üste", "Build hatası", "Sadece Button görünür"], a: 1, out: "Hepsi Row 0'da",
+      why: "Grid.Row verilmeyen çocuk 0. satıra yerleşir. Doğrusu: Grid.Row=\"1\" ve Grid.Row=\"2\" eklemek." },
+    { t: "Padding=\"20,10\" ne demek?", lang: "xaml", code: `<VerticalStackLayout Padding="20,10">`, opts: ["Sol 20, üst 10, sağ ve alt 0", "Yatayda 20, dikeyde 10", "Üst 20, alt 10", "Dört taraf 30"], a: 1, out: "sol=20 üst=10 sağ=20 alt=10",
+      why: "İki değer: yatay ve dikey. Dört değer: sol, üst, sağ, alt. Tek değer dört tarafa uygulanır." },
+    { t: "Ne yazdırır?", code: `double r = 9.0 / 0;
+Console.WriteLine(double.IsInfinity(r));
+Console.WriteLine(0.1 + 0.2 == 0.3);`, opts: ["DivideByZeroException", "True\nFalse", "False\nTrue", "True\nTrue"], a: 1, out: "True\nFalse",
+      why: "double sıfıra bölmede exception atmaz, Infinity verir. 0.1 + 0.2 ikilik sistemde tam 0.3 değildir (0.30000000000000004)." },
+    { t: "Bu style kime uygulanır?", lang: "xaml", code: `<ContentPage.Resources>
+    <Style TargetType="Button">
+        <Setter Property="FontSize" Value="20" />
+    </Style>
+</ContentPage.Resources>`, opts: ["Hiçbir butona, x:Key yok", "Bu sayfadaki tüm Button'lara", "Uygulamadaki tüm Button'lara", "Sadece ilk Button'a"], a: 1, out: "Implicit style → sayfadaki her Button",
+      why: "x:Key yoksa style implicit olur ve kapsamdaki tüm hedef tiplere uygulanır. Kapsam sayfanın Resources’ı. App.xaml’da olsaydı tüm uygulamaya uygulanırdı." },
+    { t: "Hangisi doğru?", code: `private void OnDigitClicked(object sender, EventArgs e)
+{
+    // 10 rakam butonu bu tek metoda bağlı
+}`, opts: ["Her buton için ayrı metot gerekir", "var b = (Button)sender; b.Text ile rakam okunur", "e.Text ile rakam okunur", "x:Name'lerin hepsi tek tek kontrol edilir"], a: 1, out: "sender = tıklanan buton",
+      why: "sender olayı tetikleyen kontroldür. Anlam ve görünümü ayırmak için operatörlerde CommandParameter kullanmak daha iyidir." }
+  ],
+  tasks: [
+    { t: "Üç bölümlü sayfa", body: "Üstte bir başlık, ortada kalan alanı dolduran bir liste ve altta yan yana iki buton (Kaydet, İptal) olan bir Grid yaz. Butonlar genişliği eşit paylaşsın.",
+      hint: "RowDefinitions=\"Auto, *, Auto\". Alt satırda iki sütunlu bir iç Grid ya da ColumnDefinitions=\"*, *\" ve ColumnSpan kullanabilirsin.",
+      lang: "xaml",
+      sol: `<Grid RowDefinitions="Auto, *, Auto"
+      ColumnDefinitions="*, *"
+      Padding="16" RowSpacing="12" ColumnSpacing="12">
+
+    <Label Text="Derslerim"
+           Grid.ColumnSpan="2"
+           Style="{StaticResource PageTitle}" />
+
+    <CollectionView Grid.Row="1" Grid.ColumnSpan="2" />
+
+    <Button Text="Kaydet" Grid.Row="2" Grid.Column="0" />
+    <Button Text="İptal"  Grid.Row="2" Grid.Column="1"
+            Style="{StaticResource SecondaryButton}" />
+</Grid>`,
+      note: "Renk ve font boyutu style’lardan gelir, burada hex kod yok. * sütunlar kalan genişliği eşit paylaşır." },
+    { t: "Tema renkli kart", body: "App.xaml’da light ve dark için iki renk tanımla. Bir Border’ın arka planını AppThemeBinding ile bu renklere bağla ve köşeleri yuvarlak olsun.",
+      hint: "Renkler x:Key ile ResourceDictionary’de. AppThemeBinding içinde StaticResource kullanılır.",
+      lang: "xaml",
+      sol: `<!-- App.xaml -->
+<Application.Resources>
+    <Color x:Key="PanelLight">#F2EEFF</Color>
+    <Color x:Key="PanelDark">#2A2452</Color>
+</Application.Resources>
+
+<!-- Sayfa -->
+<Border Padding="16"
+        StrokeShape="RoundRectangle 18"
+        BackgroundColor="{AppThemeBinding
+            Light={StaticResource PanelLight},
+            Dark={StaticResource PanelDark}}">
+    <Label Text="Bugün 3 soru çözdün" />
+</Border>`,
+      note: "Sistem teması değişince renk canlı olarak güncellenir. Hex kodlar sadece ResourceDictionary’de duruyor; bu kural rubrikte var." }
+  ]
+},
+{
+  title: "MVVM ve data binding", short: "MVVM",
+  lead: "ViewModel ekranın düz C# nesnesi hâlidir. Binding, ekranın o nesneyi kendiliğinden takip etmesini sağlar.",
+  summary: [
+    "Model → ViewModel → View. Oklar sadece aşağı gösterir: ViewModel View’ı tanımaz, sadece property’sini değiştirir.",
+    "Düz <code>{ get; set; }</code> ekranı güncellemez. Güncelleme için <code>INotifyPropertyChanged</code> gerekir. Toolkit’te <code>[ObservableProperty] private string _name;</code> yazınca <code>Name</code> üretilir. Class partial olmalı ve ObservableObject’ten türemeli.",
+    "<code>List</code> eklenen elemanı bildirmez, <code>ObservableCollection</code> bildirir. Liste için CollectionView kullanılır, ListView deprecated.",
+    "DataTemplate içinde BindingContext o satırın nesnesidir. ViewModel’e çıkmak için <code>RelativeSource AncestorType</code> kullanılır.",
+    "Command bindable bir property’dir, bu yüzden ViewModel’de yaşar. <code>CanExecute</code> false dönerse buton kendini griler. Save için üç parça gerekir: CanExecute, CanSave ve <code>NotifyCanExecuteChangedFor</code>.",
+    "DI: <code>AddSingleton&lt;IContactRepository, InMemoryContactRepository&gt;()</code>. Hiçbir yerde new yazılmaz, bağımlılıklar constructor’dan gelir."
+  ],
+  qs: [
+    { t: "Label neden güncellenmiyor?", code: `public class MainViewModel
+{
+    public string Status { get; set; } = "";
+    public void Load() => Status = "Yüklendi";
+}
+// <Label Text="{Binding Status}" />`, opts: ["Binding Mode TwoWay olmalı", "PropertyChanged event'i yayılmıyor", "Status field olmalı", "Label x:Name istiyor"], a: 1, out: "INotifyPropertyChanged yok",
+      why: ".NET property’leri izlemez. Değişikliği birinin bildirmesi gerekir: ObservableObject + [ObservableProperty]." },
+    { t: "Hangi property üretilir?", code: `public partial class VM : ObservableObject
+{
+    [ObservableProperty]
+    private string _firstName = "";
+}`, opts: ["_FirstName", "firstName", "FirstName", "FirstNameProperty"], a: 2, out: "public string FirstName { get; set; }",
+      why: "Source generator alt çizgiyi atıp ilk harfi büyütür. Ayrıca OnFirstNameChanged gibi partial hook’lar da üretir." },
+    { t: "Hangi command üretilir?", code: `[RelayCommand]
+private async Task LoadAsync() { ... }`, opts: ["LoadAsyncCommand", "LoadCommand", "LoadAsync", "RelayLoadCommand"], a: 1, out: "IAsyncRelayCommand LoadCommand",
+      why: "Async eki düşer ve sonuna Command eklenir. Async command, çalışırken gelen ikinci tıklamayı yok sayar." },
+    { t: "Save butonu neden hiç aktifleşmiyor?", code: `[ObservableProperty]
+private string _name = "";
+
+[RelayCommand(CanExecute = nameof(CanSave))]
+private void Save() { ... }
+private bool CanSave() => Name.Length > 0;`, opts: ["CanSave public olmalı", "_name'e [NotifyCanExecuteChangedFor(nameof(SaveCommand))] eksik", "Save async olmalı", "Button'da IsEnabled yok"], a: 1, out: "CanExecuteChanged hiç tetiklenmiyor",
+      why: "Buton CanExecute’u bir kez sorar. Name değişince “tekrar sor” denmezse boş formdaki doğru gri durum hiç değişmez." },
+    { t: "{Binding Phone} neye bakar?", lang: "xaml", code: `<CollectionView ItemsSource="{Binding Contacts}">
+  <CollectionView.ItemTemplate>
+    <DataTemplate x:DataType="models:Contact">
+      <Label Text="{Binding Phone}" />`, opts: ["ViewModel'deki Phone'a", "O satırın Contact nesnesine", "Sayfanın code-behind'ına", "Contacts koleksiyonuna"], a: 1, out: "BindingContext = satırdaki Contact",
+      why: "DataTemplate içinde BindingContext o satırın nesnesidir. Bu yüzden template’in kendi x:DataType değeri olur." }
+  ],
+  tasks: [
+    { t: "Ders ekleme ViewModel’i", body: "SubjectName (string) property’si, Subjects (ObservableCollection<string>) listesi ve Add command’ı olan bir ViewModel yaz. İsim boşken Add butonu gri olsun. Ekleyince kutu temizlensin.",
+      hint: "Üç parçayı unutma: [RelayCommand(CanExecute = ...)], CanAdd metodu ve [NotifyCanExecuteChangedFor].",
+      sol: `public partial class SubjectsViewModel : ObservableObject
+{
+    public ObservableCollection<string> Subjects { get; } = new();
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+    private string _subjectName = "";
+
+    private bool CanAdd() => !string.IsNullOrWhiteSpace(SubjectName);
+
+    [RelayCommand(CanExecute = nameof(CanAdd))]
+    private void Add()
+    {
+        Subjects.Add(SubjectName.Trim());
+        SubjectName = "";
+    }
+}`,
+      note: "XAML’da Entry Text=\"{Binding SubjectName}\" (varsayılan TwoWay) ve Button Command=\"{Binding AddCommand}\" yeterli. Code-behind’da hiçbir mantık yok." },
+    { t: "Satırdaki sil butonu", body: "Contacts listesindeki her satıra, ViewModel’deki DeleteCommand’ı o satırın Contact’ıyla çağıran bir buton ekle.",
+      hint: "Template içinde BindingContext Contact olduğu için ViewModel’e RelativeSource ile çıkılır. Parametre satırın kendisi: {Binding .}",
+      lang: "xaml",
+      sol: `<CollectionView ItemsSource="{Binding Contacts}">
+  <CollectionView.ItemTemplate>
+    <DataTemplate x:DataType="models:Contact">
+      <Grid ColumnDefinitions="*, Auto" Padding="8">
+        <Label Text="{Binding FullName}" />
+        <Button Grid.Column="1" Text="Sil"
+                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ContactsViewModel}},
+                                  Path=DeleteCommand}"
+                CommandParameter="{Binding .}" />
+      </Grid>
+    </DataTemplate>
+  </CollectionView.ItemTemplate>
+</CollectionView>
+
+// ViewModel
+[RelayCommand]
+private async Task DeleteAsync(Contact contact) { ... }`,
+      note: "DeleteAsync parametre aldığı için CommandParameter metoda argüman olarak geçer." }
+  ]
+},
+{
+  title: "SQLite, storage ve async", short: "SQLite ve async",
+  lead: "Tek bir DI kaydı değişti, ViewModel ve XAML’a dokunulmadı; çünkü her şey bir interface’e bağımlıydı.",
+  summary: [
+    "Veritabanı <code>FileSystem.AppDataDirectory</code>’de durur. Küçük ayarlar <code>Preferences</code>’ta, yeniden üretilebilir şeyler CacheDirectory’de tutulur. SQLite bir sunucu değil, kütüphane ve tek bir dosyadır.",
+    "<code>sqlite-net-pcl 1.11.285</code> kullanılır (1.9.172 NU1903 uyarısı verir). Attribute’lar: <code>[PrimaryKey, AutoIncrement]</code>, <code>[Indexed]</code>, <code>[NotNull]</code>, <code>[MaxLength]</code>, <code>[Ignore]</code>.",
+    "Kayıt kararı: <code>Id == 0</code> ise InsertAsync, değilse UpdateAsync. Ters yazılırsa kayıtlar çoğalır (duplicate). Raw SQL’de parametre <code>?</code> ile verilir, yoksa SQL injection olur.",
+    "<code>await</code> thread açmaz. Metot çağırana döner, UI canlı kalır, iş bitince UI thread’de kaldığı yerden devam eder. <code>.Result</code> ve <code>.Wait()</code> deadlock yapabilir.",
+    "<code>async void</code> sadece event handler’larda ve OnAppearing’de kullanılır. Kural: async all the way up.",
+    "Repository hatayı fırlatır, ViewModel yakalayıp kullanıcıya açıklar. <code>CreateTableAsync</code> sadece kolon ekler; rename, retype ve drop yapmaz."
+  ],
+  qs: [
+    { t: "Hangisi doğru?", code: `public async Task SaveAsync(Contact c)
+{
+    var db = await ConnectAsync();
+    // ???
+}`, opts: ["if (c.Id == 0) Insert; else Update;", "if (c.Id == 0) Update; else Insert;", "Her zaman InsertAsync", "Her zaman UpdateAsync"], a: 0, out: "Id == 0 → hiç kaydedilmemiş → Insert",
+      why: "AutoIncrement hiçbir zaman 0 üretmez, bu yüzden Id == 0 “yeni kayıt” demektir. Ters yazılırsa düzenlenen her kişi yeni bir satır olarak eklenir." },
+    { t: "await ne yapar?", code: `IsBusy = true;
+var list = await repo.GetAllAsync();
+IsBusy = false;`, opts: ["Yeni bir thread açar ve işi orada yapar", "UI thread'i bitene kadar bloklar", "Metodu askıya alır, UI'ı serbest bırakır, sonra UI thread'de devam eder", "İşi paralel çalıştırıp hızlandırır"], a: 2, out: "async ≠ parallel",
+      why: "await “herkesi bloklamadan bekleyebilirim” demek. Event loop ekranı çizmeye devam eder, sonuç gelince satır 3 UI thread’de çalışır." },
+    { t: "Ne olur?", code: `// UI thread'de, bir button handler içinde:
+var contacts = repo.GetAllAsync().Result;`, opts: ["Normal çalışır, sadece biraz yavaş", "Derleme hatası", "Ekran donar, deadlock olabilir", "Sonuç null olur"], a: 2, out: "UI freeze / deadlock",
+      why: "Result UI thread’i bloklar. Devam etmek için UI thread’e dönmeye çalışan async iş beklenmeye devam eder. Derleyici bunu durdurmaz." },
+    { t: "try/catch nerede olmalı?", code: `// Repository: veritabanı dosyası bozuk
+// ViewModel: LoadAsync
+// View: MainPage`, opts: ["Repository yakalar ve boş liste döner", "ViewModel yakalar ve ErrorMessage gösterir", "View code-behind yakalar", "Hiçbir yerde, uygulama çöksün"], a: 1, out: "Repository fırlatır, ViewModel açıklar",
+      why: "Boş liste döndüren bir repository yalan söyler: “kişi yok” ile “veritabanı bozuk” ayırt edilemez. ViewModel kullanıcıya kendi dilinde mesaj ve tekrar dene seçeneği verir." },
+    { t: "Ne olur?", code: `// Contact'ta Phone → PhoneNumber olarak
+// yeniden adlandırıldı, uygulama tekrar açıldı:
+await db.CreateTableAsync<Contact>();`, opts: ["Kolon yeniden adlandırılır, veri korunur", "Yeni boş PhoneNumber kolonu eklenir, eski veri Phone'da kalır", "Tablo silinip yeniden oluşturulur", "SQLiteException"], a: 1, out: "ALTER TABLE contacts ADD COLUMN PhoneNumber",
+      why: "CreateTableAsync sadece eksik kolonları ekler. Gerçek uygulamalar versiyon numaralı migration kullanır." }
+  ],
+  tasks: [
+    { t: "Repository SaveAsync", body: "SqliteContactRepository için SaveAsync(Contact contact) metodunu yaz. Bağlantıyı ConnectAsync’ten alsın ve yeni kaydı ekleyip mevcudu güncellesin.",
+      hint: "InsertAsync nesnenin Id’sini doldurur. InsertOrReplaceAsync bu derste bilinçli olarak kullanılmadı.",
+      sol: `public async Task SaveAsync(Contact contact)
+{
+    SQLiteAsyncConnection db = await ConnectAsync();
+
+    if (contact.Id == 0)
+        await db.InsertAsync(contact);   // Id burada doluyor
+    else
+        await db.UpdateAsync(contact);
+}`,
+      note: "try/catch yok, çünkü hata ViewModel’e kadar çıkmalı. Kararı açıkça kendimiz veriyoruz, kütüphaneye bırakmıyoruz." },
+    { t: "LoadAsync kalıbı", body: "ViewModel’de Contacts listesini yükleyen LoadAsync command’ını yaz. Çift yüklemeyi engellesin, spinner için IsBusy kullansın, SQLiteException’da kullanıcıya mesaj göstersin ve spinner hiçbir durumda takılı kalmasın.",
+      hint: "if (IsBusy) return; → try → catch (SQLiteException) → finally { IsBusy = false; }. Listeyi yeniden atama, Clear + Add kullan.",
+      sol: `[RelayCommand]
+private async Task LoadAsync()
+{
+    if (IsBusy) return;
+    IsBusy = true;
+    ErrorMessage = "";
+
+    try
+    {
+        var items = await _repository.GetAllAsync();
+        Contacts.Clear();
+        foreach (var c in items)
+            Contacts.Add(c);
+    }
+    catch (SQLiteException ex)
+    {
+        ErrorMessage = "Kişiler yüklenemedi. Tekrar deneyebilirsin.";
+        Debug.WriteLine(ex);
+    }
+    finally
+    {
+        IsBusy = false;
+    }
+}`,
+      note: "Kullanıcıya stack trace gösterilmez. “Tekrar dene” butonu aynı LoadCommand’a bağlanır." }
+  ]
+}
+];
+
+const LESSONS = [
+// ===== Hafta 1 =====
+[
+["h", `Program nedir, nasıl çalışır?`],
+["p", `Bir program, makinenin hiçbir şeyi tahmin etmeden uygulayabileceği kadar kesin bir planıdır. Hoca bunun dört özelliğini sayar: <strong>açık</strong> (explicit), <strong>tek anlamlı</strong> (unambiguous), <strong>sonlu</strong> (finite) ve <strong>deterministik</strong> (aynı girdiye aynı çıktı). “Çay demle” bir insan için yeterlidir; bilgisayar için her adımın yazılması gerekir.`],
+["p", `Kodun makineye ulaşmasının iki yolu vardır. <strong>Yorumlanan</strong> (interpreted) dillerde, örneğin Python’da, yorumlayıcı kodu satır satır okuyup çalıştırır; 50. satırdaki hata ancak program oraya geldiğinde ortaya çıkar. <strong>Derlenen</strong> (compiled) dillerde, örneğin C#’ta, derleyici önce tüm programı kontrol edip çevirir; tek bir tip hatası bile varsa program hiç çalışmaz. Bu ilk başta can sıkıcıdır ama hataları kullanıcıdan önce yakalar.`],
+["p", `C# dört programlama paradigmasını da destekler: <strong>procedural</strong> (adım adım komutlar), <strong>object-oriented</strong> (veri ve davranış nesnelerde, Hafta 3), <strong>functional</strong> (fonksiyonlarla veri dönüştürme, LINQ) ve <strong>declarative</strong> (ne istediğini söyle, nasıl yapılacağını değil; XAML).`],
+["p", `Dersin adındaki “visual programming” üç farklı şey anlamaya gelebilir: blok tabanlı programlama (Scratch, App Inventor), sürükle-bırak arayüz tasarımcıları (WinForms designer) ve bildirimsel arayüz dilleri (XAML, JSX, SwiftUI). Bu ders üçüncüsünü kullanır: arayüzü XAML ile tarif ederiz, davranışı C# ile yazarız.`],
+["p", `Console programı ile arayüzlü uygulama arasındaki en temel fark kontrolün kimde olduğudur. Console programı yukarıdan aşağı çalışır ve biter; sırayı sen belirlersin. Arayüzlü uygulamada bir <strong>event loop</strong> vardır: program kullanıcının ne yapacağını bekler, sırayı kullanıcı belirler.`],
+
+["h", `.NET platformu`],
+["p", `<strong>.NET bir dil değil, platformdur.</strong> C# ise o platformda çalışan dillerden biridir. Platformun dört parçası vardır:`],
+["tbl", ["Parça", "Ne yapar"], [
+  ["Diller", "C#, F#, Visual Basic. Hepsi aynı ara dile (IL) derlenir."],
+  ["CLR (Common Language Runtime)", "Çalışma ortamı: belleği yönetir (garbage collector), tip güvenliğini sağlar, exception ve thread’leri yönetir."],
+  ["BCL (Base Class Library)", "Hazır tipler: List, File, DateTime, HttpClient, JSON okuma."],
+  ["SDK ve araçlar", "Roslyn derleyicisi, <code>dotnet</code> komutu, NuGet paket yöneticisi."]
+]],
+["p", `Yazdığın kodun yolculuğu şöyledir: <code>Program.cs</code> → Roslyn derleyicisi → <strong>IL</strong> (Intermediate Language, .dll dosyası) → <strong>JIT</strong> veya <strong>AOT</strong> → makine kodu. IL işlemciden bağımsızdır; aynı .dll hem Intel hem ARM işlemcide çalışır, çünkü son çeviriyi o makine yapar.`],
+["p", `<strong>JIT</strong> (Just-In-Time) kodu program çalışırken, bir metot ilk çağrıldığında çevirir. Avantajı: hızlı build ve o işlemciye özel optimizasyon. <strong>AOT</strong> (Ahead-Of-Time) ise çeviriyi build sırasında yapar. Avantajı: hızlı açılış. iPhone’da Apple çalışma anında kod üretmeye izin vermediği için iOS’ta AOT zorunludur.`],
+["p", `CLR’ın gözetiminde çalışan koda <strong>managed code</strong> denir. C# managed’dır: belleği elle serbest bırakmazsın, dizi sınırı dışına yazamazsın. C ise managed değildir.`],
+["p", `Kısa tarihçe: .NET Framework (2002, sadece Windows) → .NET Core (2016, açık kaynak ve cross-platform) → .NET 5 (2020, ikisi birleşti) → .NET 6 (2021, MAUI geldi) → .NET 10 (derste kullanılan sürüm).`],
+
+["h", `Cross-platform yaklaşımları`],
+["p", `Hoca bunun bir sınav sorusu olacağını açıkça söyledi. Bir uygulamayı birden fazla platformda çalıştırmanın dört yolu var:`],
+["tbl", ["Yaklaşım", "Örnek", "Artısı", "Eksisi"], [
+  ["Her platform için ayrı yaz (native)", "Kotlin + Swift", "En iyi kalite ve platform uyumu", "Dört kod tabanı, dört ekip"],
+  ["Native arayüze cross-compile", ".NET MAUI", "Tek C# kodu, gerçek native kontroller", "Soyutlama bazen sızar; platform farkları görünür"],
+  ["Kendi arayüzünü çiz", "Flutter (Dart)", "Her platformda piksel piksel aynı görünüm", "Kontroller platformun kendi kontrolleri değil"],
+  ["Web uygulamasını kabukta çalıştır", "React Native, Ionic, Electron", "Web becerileri yeterli, en büyük ekosistem", "Daha ağır, native hissi daha zayıf"]
+]],
+["tip", `“Hangisini seçerdin?” sorusunda tek doğru cevap yoktur. Puan, ekip becerisini, hedef platformları ve gereken kaliteyi tartışıp gerekçelendirmekten gelir.`],
+
+["h", `C#’ın temel yazımı`],
+["p", `Python bilen biri için beş fark önemlidir: tipler sabittir, bloklar <code>{ }</code> ile yazılır (girinti değil), her ifade <code>;</code> ile biter, her şey bir tipin içinde yaşar ve isimlendirme PascalCase’dir.`],
+["p", `.NET 6’dan beri <strong>top-level statements</strong> var: <code>class Program</code> ve <code>static void Main</code> yazmadan doğrudan kod yazabilirsin, derleyici bunları arka planda kendisi üretir.`],
+["c", `// Program.cs — bu kadarı çalışan bir programdır
+Console.Write("Adın: ");
+string? name = Console.ReadLine();
+Console.WriteLine($"Merhaba {name}");`],
+["p", `İsimlendirme kuralları: yerel değişkenler ve parametreler <code>camelCase</code>, metotlar, class’lar ve property’ler <code>PascalCase</code>, private field’lar <code>_camelCase</code>.`],
+
+["h", `Tipler: value type ve reference type`],
+["p", `C#’taki en önemli ayrımlardan biridir ve kod okuma sorularının çoğu buradan gelir.`],
+["tbl", ["Tip", "Ne tutar", "Örnek"], [
+  ["<code>int</code>, <code>long</code>", "Tam sayı", "<code>42</code>"],
+  ["<code>double</code>", "Ondalıklı, hızlı ama yaklaşık", "<code>3.14</code>"],
+  ["<code>decimal</code>", "Ondalıklı, kesin (para için)", "<code>19.90m</code>"],
+  ["<code>bool</code>", "true / false", "<code>true</code>"],
+  ["<code>char</code>", "Tek karakter, tek tırnak", "<code>'A'</code>"],
+  ["<code>string</code>", "Metin, çift tırnak, immutable", "<code>\"Ada\"</code>"]
+]],
+["p", `<strong>Value type</strong> verinin kendisini tutar; atama yapıldığında veri kopyalanır. int, double, bool, char, struct, enum ve DateTime value type’tır. <strong>Reference type</strong> ise verinin bellekteki adresini tutar; atama yapıldığında sadece adres kopyalanır, iki değişken aynı nesneyi gösterir. string, dizi, class ve List reference type’tır.`],
+["c", `int a = 5;
+int b = a;      // 5 kopyalandı
+b = 99;
+// a hala 5
+
+int[] x = { 1, 2, 3 };
+int[] y = x;    // adres kopyalandı, dizi tek
+y[0] = 99;
+// x[0] da 99`],
+["p", `<code>string</code> reference type olmasına rağmen value type gibi davranır, çünkü <strong>immutable</strong>’dır: oluşturulduktan sonra değiştirilemez. <code>ToUpper</code>, <code>Trim</code> ve <code>Replace</code> gibi tüm string metotları eskisini değiştirmez, <strong>yeni</strong> bir string döndürür.`],
+["c", `string name = "ada";
+name.ToUpper();          // sonuç çöpe gitti, name hala "ada"
+name = name.ToUpper();   // doğrusu: sonucu geri ata`],
+
+["h", `var, const ve readonly`],
+["p", `<code>var</code> dinamik tip <strong>değildir</strong>. Derleyici tipi sağ taraftaki değerden çıkarır ve o tip artık sabittir. <code>var count = 5;</code> yazdığında count bir int’tir ve ona string atayamazsın. Sağ taraf olmadan <code>var x;</code> yazmak derleme hatasıdır, çünkü tip çıkarılamaz.`],
+["p", `<code>const</code> derleme anında bilinen bir sabittir ve sadece literal değer alabilir (<code>const int MaxGrade = 100;</code>). <code>readonly</code> ise nesne oluşturulurken (constructor’da) bir kez atanır, sonra değişmez; değeri çalışma anında hesaplanabilir.`],
+
+["h", `Dönüşümler ve bölme`],
+["p", `Küçük tipten büyüğe dönüşüm otomatiktir (<code>int</code> → <code>double</code>). Tersi için açık dönüşüm gerekir ve bu dönüşümün yöntemi sonucu değiştirir:`],
+["c", `int a = (int)3.9;              // 3  — cast keser (truncate)
+int b = Convert.ToInt32(3.9);  // 4  — Convert yuvarlar
+int c = 7 / 2;                 // 3  — integer division
+double d = 7 / 2.0;            // 3.5
+double e = 7 / 2;              // 3  — bölme int olarak yapıldı, sonra double'a çevrildi`],
+["p", `Kullanıcıdan gelen metni sayıya çevirirken <code>int.Parse</code> geçersiz girdide exception atar. <code>int.TryParse</code> ise başarılı olup olmadığını <code>bool</code> olarak döndürür ve sonucu <code>out</code> parametresine yazar.`],
+["c", `if (int.TryParse(input, out int grade))
+    Console.WriteLine($"Not: {grade}");
+else
+    Console.WriteLine("Lütfen bir sayı gir.");`],
+["tip", `Hocanın kuralı: “İnsanın yazdığı hiçbir şeye int.Parse kullanma.” Kullanıcının “abc” yazması beklenen bir durumdur ve exception ile değil, if ile ele alınır.`],
+
+["h", `Kontrol akışı`],
+["p", `<code>if / else if / else</code> Python’dakiyle aynı mantıkta çalışır, sadece koşul parantez içinde yazılır. Modern C#’ta sık kullanılan yapı <strong>switch expression</strong>’dır: değer döndürür ve dallar yukarıdan aşağı denenir. <code>_</code> “geri kalan her şey” demektir; unutulursa derleyici uyarır.`],
+["c", `string letter = grade switch
+{
+    >= 90 => "AA",
+    >= 80 => "BA",
+    >= 70 => "BB",
+    _     => "FF"
+};`],
+["p", `Dört döngü türü vardır. <code>for</code> sayacı olan döngüler için, <code>foreach</code> bir koleksiyonun her elemanı için (en çok kullanılanı), <code>while</code> koşul doğru olduğu sürece, <code>do-while</code> ise koşulu sonda kontrol ettiği için en az bir kez çalışır.`],
+
+["h", `Diziler ve string interpolation`],
+["p", `Dizi (array) <strong>sabit boyutludur</strong>; oluşturulduktan sonra eleman eklenemez, <code>Add</code> metodu yoktur. Uzunluğu <code>.Length</code> ile alınır ve bu bir property’dir, parantez almaz. <code>new int[3]</code> üç tane 0 içerir; <code>new string[3]</code> ise üç tane null içerir.`],
+["p", `String interpolation <code>$</code> işaretiyle yapılır ve biçim belirtilebilir: <code>$"{avg:F1}"</code> bir ondalık basamak gösterir, <code>$"{0.87:P0}"</code> ise <code>%87</code> yazar.`],
+
+["h", `Metotlar`],
+["p", `Bir metot dönüş tipi, isim ve parametrelerden oluşur. Aynı isimli birden fazla metot farklı parametre tipleriyle yazılabilir (<strong>overloading</strong>); derleyici çağrıdaki argüman tiplerine bakarak hangisinin çağrılacağını seçer. Sadece dönüş tipi farklı olan iki metot yazılamaz.`],
+["c", `static double Average(int[] grades) { ... }
+static double Average(List<int> grades) { ... }   // overload`],
+["p", `<strong>Argümanlar her zaman by value geçer.</strong> int verirsen metot onun kopyasını alır ve senin değişkenini değiştiremez. Dizi verirsen metot <strong>referansın kopyasını</strong> alır: dizinin içeriğini değiştirebilir, ama senin değişkenini başka bir diziye yönlendiremez.`],
+["p", `Bir değişken tanımlandığı <code>{ }</code> bloğu içinde yaşar (scope). C#, iç blokta dış bloktaki bir değişkenle aynı isimde yeni bir değişken tanımlamana izin vermez.`],
+["tbl", ["Hata kodu", "Anlamı"], [
+  ["CS1002", "<code>;</code> eksik"],
+  ["CS0103", "İsim bu bağlamda yok (genelde yazım hatası ya da büyük/küçük harf)"],
+  ["CS0029", "Tip uyuşmazlığı (string’i int’e atamak)"],
+  ["CS0165", "Değer atanmamış bir değişken kullanıldı"]
+]]
+],
+// ===== Hafta 2 =====
+[
+["h", `Doğru koleksiyonu seçmek`],
+["p", `Koleksiyon seçmek aslında hangi işlemin hızlı olacağını seçmektir. Bir listede eleman aramak için her elemana tek tek bakılır (O(n)); eleman sayısı iki katına çıkınca süre de iki katına çıkar. Dictionary’de arama ise boyuttan bağımsızdır (O(1)): anahtar bir sayıya (hash) çevrilir ve bu sayı doğrudan verinin bulunduğu yeri gösterir.`],
+["tbl", ["İhtiyaç", "Tip", "Python karşılığı", "Not"], [
+  ["Sırayı koru, indeksle eriş", "<code>List&lt;T&gt;</code>", "list", "Arama O(n), boyut <code>.Count</code>"],
+  ["Anahtarla bul", "<code>Dictionary&lt;K,V&gt;</code>", "dict", "Arama O(1), anahtarlar tekil, sıra garanti değil"],
+  ["“Bunu gördüm mü?”", "<code>HashSet&lt;T&gt;</code>", "set", "Tekrar yok, üyelik kontrolü O(1)"],
+  ["İlk gelen ilk çıkar (FIFO)", "<code>Queue&lt;T&gt;</code>", "deque", "Enqueue, Dequeue, Peek"],
+  ["Son gelen ilk çıkar (LIFO, undo)", "<code>Stack&lt;T&gt;</code>", "list", "Push, Pop, Peek"],
+  ["Sabit sayıda eleman", "<code>T[]</code>", "—", "Büyüyemez, boyut <code>.Length</code>"]
+]],
+["p", `Kararsız kaldığında <code>List&lt;T&gt;</code> ile başla. “Bu öğrencinin notu ne?” gibi bir anahtarla arama ihtiyacı doğduğunda Dictionary’ye geç.`],
+
+["h", `List ve generics`],
+["c", `var names = new List<string> { "Ada", "Bora" };
+names.Add("Can");
+names.Insert(0, "Deniz");
+names.Remove("Bora");
+bool has = names.Contains("Ada");
+string last = names[^1];        // son eleman
+var firstTwo = names[0..2];     // ilk iki eleman (2 dahil değil)
+Console.WriteLine(names.Count);`],
+["p", `<code>&lt;T&gt;</code> bir <strong>tip parametresidir</strong> (generics). <code>List&lt;int&gt;</code> sadece int tutar; ona string eklemeye çalışmak <strong>derleme</strong> hatasıdır. Generics öncesindeki <code>ArrayList</code> her şeyi kabul eder ve hata ancak çalışma anında patlardı.`],
+["p", `Koleksiyonlar reference type’tır. <code>var b = a;</code> bir kopya oluşturmaz; iki değişken aynı listeyi gösterir. Gerçek kopya için <code>new List&lt;int&gt;(a)</code> yazılır.`],
+
+["h", `Dictionary`],
+["c", `var minutes = new Dictionary<string, int>();
+minutes["CET301"] = 90;      // ekler; varsa üzerine yazar
+minutes.Add("MATH", 60);     // ekler; anahtar varsa ArgumentException
+int m = minutes["CET301"];   // okur; yoksa KeyNotFoundException
+
+if (minutes.TryGetValue("PHYS", out int p))   // güvenli okuma
+    Console.WriteLine(p);`],
+["p", `Bir şeyleri anahtara göre toplamak için kullanılan kalıba <strong>accumulate pattern</strong> denir:`],
+["c", `foreach (var row in rows)
+{
+    if (!totals.ContainsKey(row.Course))
+        totals[row.Course] = 0;
+    totals[row.Course] += row.Minutes;
+}`],
+
+["h", `Koleksiyon tuzakları`],
+["p", `Bir koleksiyonu <code>foreach</code> ile gezerken ona eleman eklemek ya da ondan eleman silmek <code>InvalidOperationException</code> verir. Çözüm için iki yol var: geriye doğru sayan bir <code>for</code> döngüsü kullanmak (silince indeksler kaymaz) ya da silinecekleri ayrı bir listede toplamak. <code>list.RemoveAll(x => ...)</code> de aynı işi görür.`],
+["c", `for (int i = list.Count - 1; i >= 0; i--)
+    if (list[i] % 2 == 0)
+        list.RemoveAt(i);`],
+
+["h", `out, ref ve params`],
+["p", `<code>out</code>, metodun çağıranın değişkenini doldurmasını sağlar ve <strong>Try pattern</strong>’in temelidir: metot başarıyı bool olarak döndürür, sonucu out parametresine yazar. <code>out</code> parametresine metottan çıkmadan önce her yolda bir değer atanmalıdır. <code>ref</code>, metodun çağıranın değişkeni üzerinde doğrudan çalışmasını sağlar ve nadiren kullanılır. <code>params</code> ise değişken sayıda argüman almayı sağlar: <code>Sum(1, 2, 3)</code>.`],
+
+["h", `Null`],
+["p", `<strong>null</strong>, bir referansın hiçbir nesneyi göstermemesidir. Ne sıfırdır ne boş string. Bulucusu Tony Hoare buna “milyar dolarlık hatam” der, çünkü null üzerinde nokta kullanmak <code>NullReferenceException</code> verir ve bu en yaygın çökme sebebidir.`],
+["p", `Yeni projelerde <strong>nullable reference types</strong> açıktır. <code>string</code> “bu asla null olmaz” sözü verir; <code>string?</code> ise “null olabilir” der. Derleyici null olabilecek bir değerin kontrol edilmeden kullanıldığını görürse <strong>uyarı</strong> verir (hata değil). Derleyici akışı da takip eder: <code>if (input is null) return;</code> satırından sonra input’un null olmadığını bilir ve uyarıyı kaldırır.`],
+["c", `int? len = name?.Length;          // name null ise len null
+string shown = name ?? "isimsiz"; // name null ise "isimsiz"
+name ??= "isimsiz";               // sadece null ise ata
+if (name is null) return;         // temiz null kontrolü
+int n = name!.Length;             // "bana güven": uyarıyı susturur, çökmeyi önlemez`],
+["p", `null genelde şu yerlerden gelir: <code>Console.ReadLine()</code> (girdi bitince), başarısız bir arama (<code>list.Find</code>, <code>FirstOrDefault</code>), yeni oluşturulmuş bir string dizisi ve senin yazdığın null döndüren metotlar. Kural: <strong>null ile verinin programa girdiği yerde bir kez ilgilen</strong>, sonra her yerde kontrol etme.`],
+
+["h", `Exceptions`],
+["p", `Hata döndüren bir kodu (örneğin -1) çağıran görmezden gelebilir. Exception ise görmezden gelinemez: mesajı, tipi ve nerede oluştuğunu gösteren stack trace’i taşır ve yakalanmazsa programı durdurur.`],
+["p", `Kilit ayırım şudur: <strong>beklenen durumlar</strong> (kullanıcı “abc” yazdı, arama sonuç vermedi) <code>if</code> ve <code>TryParse</code> ile ele alınır. <strong>İstisnai durumlar</strong> (disk doldu, olması gereken bir dosya yok) <code>throw</code> ile bildirilir.`],
+["c", `try
+{
+    string text = File.ReadAllText(path);
+    int grade = int.Parse(text);
+}
+catch (FileNotFoundException)       // önce en spesifik
+{
+    Console.WriteLine("Dosya yok.");
+}
+catch (FormatException ex)
+{
+    Console.WriteLine($"Biçim hatalı: {ex.Message}");
+}
+finally                              // her durumda çalışır
+{
+    Console.WriteLine("Bitti.");
+}`],
+["p", `catch blokları yukarıdan aşağı denenir ve ilk eşleşen çalışır; bu yüzden özelden genele sıralanır. Exception oluşturduğu satırdan sonraki try satırları atlanır.`],
+["p", `Kendi metodunun başında geçersiz argümanları reddetmeye <strong>guard clause</strong> denir: <code>throw new ArgumentException("Ders adı boş olamaz.", nameof(subject));</code>. Bir exception’ı yakalayıp tekrar fırlatman gerekirse <code>throw;</code> yaz; <code>throw ex;</code> stack trace’i sıfırlar ve hatanın asıl nerede oluştuğu bilgisi kaybolur.`],
+["tip", `Kötü kullanımları tanı: boş catch (hatayı sessizce yutmak), <code>catch (Exception)</code> ile her şeyi yakalamak, exception’ı normal akış kontrolü için kullanmak, <code>throw ex;</code>, 200 satırlık try bloğu, hatayı yakalayıp bozuk veriyle devam etmek.`],
+["tbl", ["Exception", "Tipik sebep", "Önleme"], [
+  ["FormatException", "<code>int.Parse(\"abc\")</code>", "TryParse"],
+  ["NullReferenceException", "null üzerinde nokta", "null kontrolü, <code>?.</code>"],
+  ["IndexOutOfRangeException", "3 elemanlı dizide <code>[3]</code>", "Length / Count kontrolü"],
+  ["KeyNotFoundException", "Olmayan anahtarı okumak", "TryGetValue"],
+  ["InvalidOperationException", "foreach içinde koleksiyonu değiştirmek", "Geriye doğru for"],
+  ["DivideByZeroException", "Tam sayıyı 0’a bölmek", "Paydanı kontrol et (double’da exception yok, Infinity çıkar)"]
+]],
+
+["h", `enum, tarih ve zaman`],
+["p", `<strong>enum</strong>, sabit bir değer kümesi tanımlar: <code>enum Status { Present, Late, Absent }</code>. String yerine enum kullanmanın faydası yanlış yazımın imkansız olması ve switch’te bir değer unutulduğunda derleyicinin uyarmasıdır. Kural: sabit kelimeleri string olarak karşılaştırıyorsan aslında enum istiyorsun.`],
+["p", `<code>DateTime</code> tarih ve saat, <code>DateOnly</code> sadece tarih, <code>TimeSpan</code> ise bir süre tutar (iki DateTime’ın farkı bir TimeSpan’dir). Tarihleri string olarak saklama ve gün hesabını int ile yapma. Saklarken <strong>UTC</strong> kullan, kullanıcıya gösterirken yerel saate çevir.`],
+["c", `DateTime start = DateTime.UtcNow;
+DateTime due = start.AddDays(7);
+TimeSpan left = due - DateTime.UtcNow;
+Console.WriteLine($"{left.Days} gün kaldı");`],
+
+["h", `Metin oluşturma, dosyalar ve using`],
+["p", `String immutable olduğu için döngüde <code>report += line;</code> yazmak her seferinde yeni bir string üretir ve büyük döngülerde yavaştır. Döngüde metin oluşturmak için <code>StringBuilder</code> kullanılır:`],
+["c", `var sb = new StringBuilder();
+foreach (var s in students)
+    sb.AppendLine($"{s.Name}: {s.Grade}");
+string report = sb.ToString();`],
+["p", `Dosya işlemleri: <code>File.ReadAllLines</code> tüm dosyayı belleğe yükler, <code>File.ReadLines</code> satır satır okur (büyük dosyalar için). <code>File.WriteAllText</code> dosyanın üzerine yazar, <code>AppendAllText</code> sonuna ekler. Yol oluştururken <code>Path.Combine</code> kullanılır. Relative bir yol, kaynak dosyanın klasörüne değil, programın çalıştığı klasöre göredir. Encoding olarak UTF-8 kullanılır.`],
+["p", `Garbage collector belleği temizler ama dosya veya veritabanı bağlantısı gibi işletim sistemi kaynaklarını kapatmaz. <code>using</code> bloku, işi bitince <code>Dispose()</code> çağırıp kaynağı kapatır. Aslında arka planda bir try/finally’dir.`],
+["c", `using var writer = new StreamWriter("rapor.txt");
+writer.WriteLine("Rapor");
+// blok bitince dosya kapanır, exception olsa bile`],
+["p", `CSV okurken izlenecek kurallar: virgülle böl, her alanı Trim et, alan sayısını kontrol et, sayıları TryParse et, hatalı satırı satır numarasıyla bildir, çökme ve sonunda kaç satır atlandığını yaz.`]
+],
+// ===== Hafta 3 =====
+[
+["h", `Nesne, class ve instance`],
+["p", `Bir nesne iki şeyden oluşur: <strong>state</strong> (ne bildiği) ve <strong>behaviour</strong> (ne yapabildiği). Derste kullanılan örnek bir kahve makinesidir: su seviyesi ve kalan çekirdek miktarı state’tir, <code>MakeEspresso()</code> behaviour’dır. Kullanıcı düğmelere basar (public); kazanın içine dokunamaz (private). İçerideki mekanizma değişse bile düğmeler aynı kaldığı sürece kimse etkilenmez.`],
+["p", `<strong>Class</strong> bir şablondur (blueprint) ve kendisi bellekte veri tutmaz. <strong>Object</strong> ya da <strong>instance</strong>, <code>new</code> ile o şablondan üretilen ve kendi değerleri olan gerçek nesnedir. Bir problemden class çıkarmak için isimler class’lara, sıfatlar property’lere, fiiller metotlara dönüşür. Ama her isim bir class olmaz; kendi kuralı olan şey class olur.`],
+["tbl", ["Sütun", "Anlamı", "Örnek"], [
+  ["Abstraction", "Ne yaptığını göster, nasıl yaptığını gizle", "<code>deck.Shuffle()</code> — nasıl karıştığını bilmen gerekmez"],
+  ["Encapsulation", "Nesne kendi verisini korur", "Not sadece 0–100 kontrolünden geçerek atanabilir"],
+  ["Inheritance", "“is a kind of”: yeni tip eskinin bir türüdür", "MultipleChoiceQuestion bir Question’dır"],
+  ["Polymorphism", "Tek çağrı, her tipe uygun davranış", "<code>question.Check(answer)</code> her soru tipinde farklı çalışır"]
+]],
+
+["h", `Encapsulation ve invariant`],
+["p", `<strong>Invariant</strong>, nesne var olduğu sürece doğru kalması gereken kuraldır: “bir öğrencinin numarası boş olamaz”, “not 0 ile 100 arasındadır”. Encapsulation’ın amacı bu kuralları “bozulması olası değil” den “bozulması imkansız” a taşımaktır. Bunun için veri private tutulur ve dışarıya sadece kuralı kontrol eden kapılar açılır. Constructor nesneye giden tek kapıdır; geçersiz bir değer gelirse exception atar ve nesne hiç oluşmaz. Böylece yarım ya da bozuk bir nesne asla var olamaz.`],
+
+["h", `Class anatomisi`],
+["c", `public class Student
+{
+    private readonly List<int> _grades = new();          // field: depolama
+
+    public string Number { get; }                        // sadece okunur property
+    public string Name { get; set; }                     // okunur ve yazılır
+    public int GradeCount => _grades.Count;              // computed, depolama yok
+
+    public Student(string number, string name)           // constructor
+    {
+        if (string.IsNullOrWhiteSpace(number))
+            throw new ArgumentException("Numara boş olamaz.", nameof(number));
+        Number = number;
+        Name = name;
+    }
+
+    public void AddGrade(int grade)                      // method
+    {
+        if (grade < 0 || grade > 100)
+            throw new ArgumentOutOfRangeException(nameof(grade));
+        _grades.Add(grade);
+    }
+
+    public override string ToString() => $"{Number} {Name}";
+}`],
+["p", `<strong>Field</strong> verinin saklandığı yerdir, private olur ve <code>_</code> ile başlar. <strong>Property</strong> ise o verinin kapısıdır: dışarıdan bir field gibi görünür ama arka planda get ve set adında iki küçük metottur. Setter’da atanan değere <code>value</code> anahtar kelimesiyle erişilir.`],
+["tbl", ["Property biçimi", "Anlamı"], [
+  ["<code>{ get; set; }</code>", "Herkes okur ve yazar"],
+  ["<code>{ get; }</code>", "Sadece constructor’da atanır"],
+  ["<code>{ get; init; }</code>", "Sadece nesne oluşturulurken atanır (object initializer dahil)"],
+  ["<code>{ get; private set; }</code>", "Herkes okur, sadece class yazar"],
+  ["<code>=> ifade</code>", "Computed: her okunuşta hesaplanır, depolama yok"]
+]],
+["tip", `“Neden public field yapmıyoruz?” sorusunun cevabı: ileride bir kural eklemek gerekirse property’de bu tek satırlık bir değişikliktir; public field kullanılsaydı onu kullanan her yerin değişmesi gerekirdi.`],
+["p", `Hiç constructor yazmazsan derleyici boş bir tane verir; kendi constructor’ını yazdığın anda bu boş constructor kaybolur. <strong>Object initializer</strong> (<code>new Student("1", "Ada") { Name = "Ada Yılmaz" }</code>) constructor’dan <strong>sonra</strong> çalışır. Bir constructor başka bir constructor’ı <code>: this(...)</code> ile çağırabilir.`],
+
+["h", `Erişim belirleçleri ve static`],
+["tbl", ["Belirleç", "Kim erişebilir"], [
+  ["<code>public</code>", "Herkes"],
+  ["<code>private</code>", "Sadece bu class (varsayılan)"],
+  ["<code>protected</code>", "Bu class ve ondan türeyen alt sınıflar"],
+  ["<code>internal</code>", "Aynı proje içindeki her yer"]
+]],
+["p", `Kural: her şeye <strong>private</strong> ile başla, sadece gerekeni aç. <code>static</code> bir üye nesneye değil tipin kendisine aittir; içinde <code>this</code> yoktur ve <code>new</code> gerekmeden çağrılır (<code>Math.Sqrt</code>, <code>File.ReadAllLines</code>). Değiştirilebilir static veri ise tuzaktır, çünkü programdaki her yer onu paylaşır.`],
+
+["h", `Eşitlik: class, record ve struct`],
+["p", `Class’larda <code>==</code> varsayılan olarak <strong>reference equality</strong> yapar: “bu iki değişken aynı nesneyi mi gösteriyor?” diye sorar. Aynı değerlere sahip iki ayrı nesne eşit sayılmaz.`],
+["p", `<strong>record</strong>, değer odaklı bir class türüdür. <code>==</code> değerleri karşılaştırır, okunabilir bir ToString hazır gelir ve <code>with</code> ile bir alanı değişmiş bir kopya üretilir. Veri taşıyan küçük tipler için record, davranışı ve kimliği olan nesneler için class kullanılır.`],
+["c", `public record Card(string Front, string Back);
+
+var a = new Card("cat", "kedi");
+var b = new Card("cat", "kedi");
+Console.WriteLine(a == b);                 // True
+var c = a with { Back = "pisi" };          // yeni kopya, a değişmedi`],
+["p", `Bir class’ta Equals’ı override edersen GetHashCode’u da override etmelisin; aksi halde Dictionary ve HashSet nesneyi bulamaz. <strong>struct</strong> ise value type’tır: atamada kopyalanır, null olamaz ve kalıtım alamaz (int, double ve DateTime birer struct’tır). Şüphedeysen class kullan.`],
+
+["h", `Kalıtım`],
+["p", `<code>class TrueFalseQuestion : Question</code> satırındaki iki nokta “is a” demektir. Alt sınıf base class’ın public ve protected üyelerini alır; private alanlarını göremez. Alt sınıfın constructor’ı önce base kısmı <code>: base(...)</code> ile kurar. C#’ta bir class’ın sadece <strong>bir</strong> base class’ı olabilir.`],
+["tbl", ["Anahtar kelime", "Anlamı"], [
+  ["<code>virtual</code>", "Base bir uygulama verir, alt sınıf isterse değiştirir"],
+  ["<code>override</code>", "Alt sınıf değiştirir; imza birebir aynı olmalı"],
+  ["<code>abstract</code>", "Base tanımlar ama gövde vermez; her alt sınıf yazmak zorunda. Abstract class <code>new</code>lenemez"],
+  ["<code>sealed</code>", "Bundan sonra kalıtım ya da override yok"]
+]],
+["p", `C#’ta metotlar varsayılan olarak override edilemez; buna <code>virtual</code> ile izin verilir. Bu Java’nın tam tersidir.`],
+["c", `public abstract class Question
+{
+    public string Text { get; }
+    public int Points { get; }
+
+    protected Question(string text, int points)
+    {
+        if (string.IsNullOrWhiteSpace(text)) throw new ArgumentException("Metin boş.");
+        Text = text;
+        Points = points;
+    }
+
+    public abstract bool Check(string answer);
+}
+
+public class OpenEndedQuestion : Question
+{
+    private readonly string _expected;
+
+    public OpenEndedQuestion(string text, int points, string expected)
+        : base(text, points)
+    {
+        _expected = expected;
+    }
+
+    public override bool Check(string answer) =>
+        answer.Trim().Equals(_expected, StringComparison.OrdinalIgnoreCase);
+}`],
+
+["h", `Polymorphism`],
+["p", `Polymorphism’in gücü şudur: çağıran kod nesnenin gerçek tipini bilmeden aynı metodu çağırır ve her tip kendi davranışını uygular. Değişkenin tipi <code>Question</code> olsa da çalışma anında nesnenin asıl tipinin <code>Check</code> metodu çalışır.`],
+["c", `int score = 0;
+foreach (Question q in quiz.Questions)
+    if (q.Check(answers[q]))      // hangi tip olduğunu sormuyoruz
+        score += q.Points;`],
+["tip", `Polymorphism testi: beşinci bir soru tipi eklemek sadece yeni bir class yazmak olmalı. Programın içinde if-zincirleri arayıp güncellemek gerekiyorsa hiyerarşi işini yapmıyor demektir.`],
+
+["h", `Interface`],
+["p", `Interface bir <strong>sözleşmedir</strong>: bir tipin ne yapabileceğini söyler, nasıl yapacağını söylemez. Field’ı ve constructor’ı yoktur. Konvansiyon olarak adı <code>I</code> ile başlar. Bir class sadece bir base class alabilir ama istediği kadar interface uygulayabilir. Günlük örnekler: <code>IEnumerable&lt;T&gt;</code> foreach’i, <code>IDisposable</code> using’i, <code>IComparable</code> Sort’u mümkün kılar.`],
+["tbl", ["Soru", "Abstract class", "Interface"], [
+  ["State (field) tutar mı?", "Evet", "Hayır"],
+  ["Hazır kod verir mi?", "Evet", "Nadiren (default method)"],
+  ["Kaç tane alınabilir?", "Bir", "İstediğin kadar"],
+  ["Ne anlatır?", "“is a kind of”", "“can do”"],
+  ["Constructor var mı?", "Var", "Yok"]
+]],
+["p", `Kural: interface ile başla; gerçekten paylaşılan kod olduğunda abstract class ekle.`],
+
+["h", `Composition ve dependency inversion`],
+["p", `<strong>Composition over inheritance</strong>: “is a” ilişkisi yerine “has a” ilişkisini tercih et. Bir sınavın puanlama kuralı değişebilir: düz puan, yanlış götürür, süreli. Bunu kalıtımla yaparsan TimedQuiz, PenaltyQuiz, TimedPenaltyQuiz diye kombinasyonlar patlar. Composition’da ise Quiz bir puanlama kuralına <strong>sahiptir</strong> ve bu kural çalışma anında değiştirilebilir.`],
+["c", `public interface IScoringStrategy
+{
+    int Score(IReadOnlyList<Question> questions, IReadOnlyList<bool> results);
+}
+
+public class Quiz
+{
+    private readonly IScoringStrategy _scoring;
+    public Quiz(IScoringStrategy scoring) { _scoring = scoring; }   // somut sınıf değil, interface
+}`],
+["p", `Bu, <strong>dependency inversion</strong> ilkesidir: somut sınıfa değil, interface’e bağımlı ol. Kazanımı: kod test edilebilir ve değiştirilebilir olur. Hafta 7’de bellekteki repository’nin SQLite ile tek satırda değiştirilmesi bu sayede mümkün olacak. SOLID’den bilmen gereken iki harf: <strong>D</strong> (dependency inversion) ve <strong>S</strong> (single responsibility: bir class’ın değişmek için tek bir sebebi olmalı).`],
+["p", `Katman kuralı: <strong>UI</strong> (Console ya da MAUI) domain modeli kullanır; <strong>storage</strong> domain modeli kaydeder; <strong>domain model</strong> ise hiçbirini tanımaz. Domain sınıflarının içinde asla <code>Console.WriteLine</code> olmaz; aynı sınıf console’da, testte ve MAUI’de değişmeden çalışabilmelidir.`],
+
+["h", `LINQ`],
+["p", `LINQ (Language INtegrated Query) veriyi <strong>nasıl</strong> işleyeceğini değil, <strong>ne</strong> istediğini söylemeni sağlar. <code>using System.Linq;</code> gerekir. LINQ operatörlerine <strong>lambda</strong> verilir: <code>g => g >= 60</code> “g, g >= 60’a gider” diye okunur ve isimsiz küçük bir metottur; tipler derleyici tarafından çıkarılır.`],
+["c", `// Klasik döngü
+var passed = new List<int>();
+foreach (int g in grades)
+    if (g >= 60) passed.Add(g);
+
+// LINQ
+var passed2 = grades.Where(g => g >= 60).ToList();`],
+["tbl", ["Operatör", "Ne yapar"], [
+  ["<code>Where</code>", "Koşula uyanları tutar (eleman tipi aynı kalır)"],
+  ["<code>Select</code>", "Her elemanı başka bir şeye dönüştürür"],
+  ["<code>OrderBy</code> / <code>OrderByDescending</code> / <code>ThenBy</code>", "Sıralar"],
+  ["<code>First</code> / <code>FirstOrDefault</code>", "İlk eşleşen; yoksa First exception atar, FirstOrDefault default (null) döner"],
+  ["<code>Any</code> / <code>All</code>", "En az biri / hepsi koşula uyuyor mu"],
+  ["<code>Count</code>, <code>Sum</code>, <code>Average</code>, <code>Min</code>, <code>Max</code>", "Tek bir sayı döndürür"],
+  ["<code>Take</code> / <code>Skip</code>", "İlk n eleman / ilk n elemanı atla"],
+  ["<code>Distinct</code>", "Tekrarları atar"],
+  ["<code>GroupBy</code>", "Anahtara göre gruplar; her grubun anahtarı <code>g.Key</code>"]
+]],
+["p", `En sık yapılan hata Where ile Select’i karıştırmaktır: Where eleman <strong>seçer</strong>, Select elemanı <strong>dönüştürür</strong>. Operatörler zincirlenebilir:`],
+["c", `var summary = rows
+    .GroupBy(r => r.Course)
+    .Select(g => new { Course = g.Key, Avg = g.Average(r => r.Grade), Count = g.Count() })
+    .OrderByDescending(x => x.Avg);`],
+["p", `<code>new { ... }</code> adı olmayan bir tip oluşturur (<strong>anonymous type</strong>); sadece o metodun içinde kullanılır.`],
+["h", `Deferred execution`],
+["p", `Where, Select ve OrderBy <strong>tembeldir</strong> (lazy): çağrıldıklarında hiçbir şey hesaplamazlar, sadece bir “tarif” oluştururlar. Tarif ancak sonuç gerektiğinde çalışır: foreach, Count, Sum, First veya ToList ile. Bu yüzden sorgu oluşturulduktan sonra kaynak listeye eklenen elemanlar sonuca dahil olur.`],
+["c", `var grades = new List<int> { 50, 70 };
+var passed = grades.Where(g => g >= 60);   // henüz çalışmadı
+grades.Add(95);
+Console.WriteLine(passed.Count());         // 2  (70 ve 95)
+
+var snapshot = grades.Where(g => g >= 60).ToList();  // şimdi çalıştı, sonuç sabit`],
+["tip", `“Ne yazdırır?” sorularında sorgunun nerede oluşturulduğuna değil, nerede çalıştırıldığına (Count, ToList, foreach) bak. Deferred execution, Hafta 7’de aynı Where sorgusunun veritabanında SQL olarak çalışmasını da mümkün kılar.`]
+],
+// ===== Hafta 4 =====
+[
+["h", `Neden version control?`],
+["p", `“proje_final_SON_v3_gercekson.zip” sorununu herkes yaşamıştır. Git bunun yerine projenin her anlamlı anının kaydını tutar: ne değişti, kim değiştirdi, neden değiştirdi. Herhangi bir ana geri dönebilir, aynı anda farklı şeyler üzerinde çalışabilir ve bir ekiple kod paylaşabilirsin.`],
+
+["h", `Üç alan`],
+["p", `Git’i anlamanın anahtarı dosyaların üç alan arasında taşındığını bilmektir:`],
+["tbl", ["Alan", "Ne", "Oraya geçirmek"], [
+  ["Working tree", "Diskte düzenlediğin klasör", "—"],
+  ["Staging area (index)", "Bir sonraki commit’in sepeti", "<code>git add dosya</code>"],
+  ["Repository (.git)", "Kalıcı tarih", "<code>git commit -m \"...\"</code>"],
+  ["Remote (GitHub)", "Başka bilgisayardaki kopya", "<code>git push</code>"]
+]],
+["p", `Staging sayesinde bir dosyadaki her değişikliği değil, sadece bir fikre ait değişiklikleri commit’leyebilirsin. <code>git status</code> neredeyse her soruyu cevaplar: hangi dosyalar değişti, hangileri stage’de, hangi branch’tesin. <code>git add .</code> öncesinde mutlaka çalıştırılmalıdır.`],
+
+["h", `Commit`],
+["p", `<strong>Commit bir snapshot’tır, diff değil</strong>: projenin o anki tam bir fotoğrafıdır. Değişmeyen dosyalar tekrar saklanmaz, eskisine işaret edilir. Her commit’in benzersiz bir hash’i ve bir önceki commit’i gösteren bir parent’ı vardır; bu zincir projenin tarihidir.`],
+["p", `Commit bir “kaydet” tuşu değildir. “Daha önce doğru olmayan bir şey artık doğru” olduğunda commit edilir: bir özellik çalıştı, bir hata düzeldi. Commit mesajı emir kipinde, yaklaşık 50 karakter olur ve ne değiştiğini söyler: <code>Add CSV export</code>, <code>Fix crash on empty line</code>. Bir commit bir fikir içerir. Mesajdaki <code>Closes #7</code> GitHub’daki 7 numaralı issue’yu kapatır.`],
+["c", `git status
+git add Student.cs GradeBook.cs
+git commit -m "Add grade validation"
+git log --oneline
+git diff                # stage edilmemiş değişiklikler`],
+
+["h", `.gitignore`],
+["p", `Bazı dosyalar repoya girmemelidir: build çıktıları (<code>bin/</code>, <code>obj/</code>), IDE ayarları (<code>.vs/</code>), yerel veritabanı dosyaları (<code>*.db</code>) ve şifre ya da API anahtarı içeren dosyalar (<code>.env</code>). Bunlar <code>.gitignore</code>’a yazılır.`],
+["tip", `Git sadece <strong>hiç takip etmediği</strong> dosyaları yok sayar. Bir dosya zaten commit edildiyse .gitignore’a eklemek yetmez; <code>git rm -r --cached bin obj</code> ile takipten çıkarılır (diskten silinmez). Push edilmiş bir şifre artık sonsuza kadar açıktır; dosyayı silmek yetmez, anahtar değiştirilmelidir.`],
+
+["h", `Geri almak`],
+["tbl", ["Durum", "Komut"], [
+  ["Dosyadaki düzenlemeleri at, son commit’teki haline dön", "<code>git restore Program.cs</code> (geri alınamaz)"],
+  ["Yanlışlıkla stage ettim", "<code>git restore --staged Program.cs</code>"],
+  ["Son commit mesajı yanlış, henüz push etmedim", "<code>git commit --amend</code>"],
+  ["Push edilmiş bir commit hatalı", "<code>git revert &lt;hash&gt;</code> (geri alan yeni bir commit oluşturur)"]
+]],
+["p", `Paylaşılmış geçmiş yeniden yazılmaz; başkaları o commit’leri çoktan çekmiş olabilir. Bu yüzden push edilmiş bir hata <code>revert</code> ile düzeltilir. <code>git reflog</code> yaklaşık 90 gün boyunca bulunduğun her yeri hatırlar: commit edilmiş bir iş neredeyse hiç kaybolmaz, commit edilmemiş iş ise kaybolabilir.`],
+
+["h", `Branch, merge ve conflict`],
+["p", `<strong>Branch, bir commit’e yapıştırılmış bir nottur</strong>, projenin kopyası değildir. Yeni bir commit yaptığında bulunduğun branch’in notu ileri kayar. Bu yüzden branch açmak anlık ve maliyetsizdir.`],
+["c", `git switch -c fix/csv-crash      # yeni branch aç ve ona geç
+# ... düzelt, add, commit ...
+git switch main
+git merge fix/csv-crash
+git branch -d fix/csv-crash`],
+["p", `main ilerlememişse merge sadece notu ileri taşır (<strong>fast-forward</strong>). İki branch da ilerlemişse Git iki parent’lı bir <strong>merge commit</strong> oluşturur. Rebase ise geçmişi yeniden yazar; bu derste merge kullanılır.`],
+["p", `İki branch aynı satırı farklı şekilde değiştirdiyse <strong>conflict</strong> oluşur. Conflict bir hata değil, Git’in sana sorduğu bir sorudur: “hangisi doğru?”`],
+["c", `<<<<<<< HEAD
+Console.WriteLine("Ortalama: " + avg);
+=======
+Console.WriteLine($"Ortalama: {avg:F1}");
+>>>>>>> feature/format`],
+["p", `Çözmek için işaretleri sil, doğru satırı bırak, sonra <code>git add</code> ve <code>git commit</code> yap. Vazgeçmek için <code>git merge --abort</code> kullanılır.`],
+
+["h", `GitHub`],
+["p", `GitHub, Git değildir; Git depolarını barındıran bir hizmettir. <code>origin</code> uzak deponun sadece takma adıdır. Push edilmeyen commit’ler sadece senin bilgisayarında var olur.`],
+["c", `git clone https://github.com/kullanici/proje.git
+git remote add origin https://github.com/kullanici/proje.git
+git push -u origin main       # ilk push, sonra sadece git push
+git pull                      # uzaktaki değişiklikleri al`],
+["p", `GitHub’a özgü özellikler: <strong>README</strong> (proje ne, nasıl çalıştırılır, ekran görüntüsü, bilinen sorunlar), <strong>Issue</strong> (URL’si olan bir yapılacak iş), <strong>Pull Request</strong> (önerilen bir değişiklik: diff, tartışma ve build sonucu bir arada) ve <strong>GitHub Actions</strong>. Actions her push’ta temiz bir Ubuntu makinede <code>dotnet build</code> çalıştırır ve “benim bilgisayarımda çalışıyordu” savunmasını bitirir.`],
+["p", `Teslim kuralları: repo teslimin kendisidir, son commit’in zamanı teslim zamanıdır ve her repoda bir <code>AI-USAGE.md</code> bulunmalıdır.`],
+
+["h", `Console’dan uygulamaya`],
+["p", `Console programında kontrol sendedir: kod yukarıdan aşağı çalışır ve biter. Arayüzlü bir uygulamada kontrol <strong>framework</strong>’tedir. Framework bir event loop çalıştırır: kullanıcı bir şey yapana kadar bekler, sonra senin yazdığın metodu (handler) çağırır. Bu yüzden iki şey değişir. Birincisi, uygulama çalışmaya devam ettiği için state yerel değişkenlerde değil nesnenin field’larında tutulur. İkincisi, event loop asla bloklanmamalıdır: 2 saniye süren bir handler arayüzü 2 saniye dondurur. Async’in var olma sebebi budur (Hafta 7).`],
+
+["h", `.NET MAUI nedir?`],
+["p", `MAUI (Multi-platform App UI), tek bir C# projesinden Android, iOS, macOS (Mac Catalyst) ve Windows uygulaması üretir. Xamarin.Forms’un devamıdır. Farkı <strong>gerçek native kontroller</strong> kullanmasıdır: her MAUI kontrolünün bir <strong>handler</strong>’ı vardır ve bu handler çalışılan platformun kendi kontrolünü oluşturur.`],
+["tbl", ["MAUI", "Android", "iOS", "Windows"], [
+  ["<code>&lt;Button&gt;</code>", "AppCompatButton", "UIButton", "WinUI Button"],
+  ["<code>&lt;Entry&gt;</code>", "AppCompatEditText", "UITextField", "TextBox"]
+]],
+["p", `Bir platforma özel kod yazmak gerekirse <code>#if ANDROID ... #endif</code> kullanılır. Proje dosyasında <code>TargetFrameworks</code> (çoğul) hedefleri listeler: <code>net10.0-android; net10.0-ios; ...</code>. <code>SingleProject</code> ise her platform için ayrı proje yerine tek bir proje kullanıldığını söyler.`],
+
+["h", `Proje yapısı`],
+["tbl", ["Dosya", "Görevi"], [
+  ["<code>MauiProgram.cs</code>", "Giriş noktası. <code>CreateMauiApp()</code> builder pattern ile uygulamayı kurar: <code>UseMauiApp&lt;App&gt;()</code>, fontlar ve servis kayıtları (DI)"],
+  ["<code>App.xaml(.cs)</code>", "Uygulamanın kendisi: pencereyi oluşturur, uygulama çapındaki kaynakları (renk, stil) tutar"],
+  ["<code>AppShell.xaml(.cs)</code>", "Navigasyon iskeleti: sekmeler, menü, route’lar"],
+  ["<code>MainPage.xaml(.cs)</code>", "Bir ekran. .xaml ekranın neye benzediğini, .xaml.cs nasıl tepki verdiğini anlatır"],
+  ["<code>Resources/</code>", "İkonlar, fontlar, resimler, stiller. Tek bir SVG’den tüm ikon boyutları üretilir"],
+  ["<code>Platforms/</code>", "Her platformun başlangıç kodu"]
+]],
+["p", `Her <code>.xaml</code> dosyasının bir <code>.xaml.cs</code> eşi vardır ve ikisi <strong>tek bir partial class’ın iki yarısıdır</strong>. XAML yarısından derleyici bir C# dosyası üretir; bu dosyada <code>InitializeComponent()</code> metodu ve <code>x:Name</code> verilen her kontrol için bir field bulunur.`],
+["c", `public partial class MainPage : ContentPage
+{
+    private int _count;                 // state field'da yaşar
+
+    public MainPage()
+    {
+        InitializeComponent();          // kontroller burada oluşur
+    }
+
+    private void OnCounterClicked(object sender, EventArgs e)
+    {
+        _count++;
+        CounterLabel.Text = $"{_count} kez tıklandı";
+    }
+}`],
+["p", `XAML çalışma anında yorumlanmaz, <strong>derlenir</strong>. Bu yüzden XAML’daki yazım hataları build hatası olarak görünür. Çalışırken XAML’da yapılan değişiklikler <strong>Hot Reload</strong> ile anında yansır.`],
+["tbl", ["Hata", "Sebebi"], [
+  ["“NameEntry does not exist in the current context”", "Kontrolün <code>x:Name</code>’i yok ya da farklı yazılmış"],
+  ["“InitializeComponent does not exist”", "XAML’daki <code>x:Class</code> ile C# class’ının adı ya da namespace’i uyuşmuyor"],
+  ["NullReferenceException açılışta", "Kontrole <code>InitializeComponent()</code>’ten önce dokunulmuş"],
+  ["Handler bulunamadı (build hatası)", "XAML’da <code>Clicked=\"OnX\"</code> var, C#’ta OnX metodu yok"],
+  ["Proje hiç derlenmiyor", "maui workload kurulu değil, emulator ya da JDK eksik"]
+]]
+],
+// ===== Hafta 5 =====
+[
+["h", `XAML aslında nesne oluşturur`],
+["p", `XAML ve C# aynı nesnelere derlenir. Aşağıdaki iki kod aynı şeyi yapar. XAML’ın avantajı, iç içe yapının ekrandaki iç içeliği doğrudan göstermesi ve Hot Reload ile önizlemenin çalışmasıdır. Döngüyle 20 buton oluşturmak gibi durumlarda ise C# daha uygundur.`],
+["c", `<Button Text="Kaydet" FontSize="18" IsEnabled="False" />`, "xaml"],
+["c", `var button = new Button { Text = "Kaydet", FontSize = 18, IsEnabled = false };`],
+["p", `Bu yüzden XAML’ın iki temel kuralı var: <strong>her tag bir class’tır, her attribute bir property’dir.</strong>`],
+["p", `Attribute değerleri her zaman metindir. <code>"18"</code> metnini double’a, <code>"False"</code>’u bool’a, <code>"#512BD4"</code>’ü Color’a çeviren mekanizmaya <strong>type converter</strong> denir. Geçersiz bir renk adı build hatası verir.`],
+["p", `Bir attribute’a sığmayan karmaşık bir değer için <strong>property element syntax</strong> kullanılır:`],
+["c", `<Button Text="Kaydet">
+    <Button.Background>
+        <LinearGradientBrush>
+            <GradientStop Color="{StaticResource Primary}" Offset="0" />
+            <GradientStop Color="{StaticResource Secondary}" Offset="1" />
+        </LinearGradientBrush>
+    </Button.Background>
+</Button>`, "xaml"],
+["p", `Her container’ın bir <strong>content property</strong>’si vardır (ContentPage için Content, layout’lar için Children). Bu yüzden <code>&lt;ContentPage.Content&gt;</code> yazmadan bir layout’u doğrudan sayfanın içine koyabilirsin.`],
+
+["h", `x: direktifleri`],
+["tbl", ["Direktif", "Nerede", "Ne işe yarar"], [
+  ["<code>x:Class</code>", "Kök etikette, bir kez", "Bu XAML’ın hangi C# class’ının diğer yarısı olduğunu söyler"],
+  ["<code>x:Name</code>", "C#’tan erişilecek kontrolde", "Üretilen yarıda o isimde bir field oluşturur"],
+  ["<code>x:Key</code>", "ResourceDictionary’deki kaynakta", "Kaynağı <code>{StaticResource Ad}</code> ile bulmayı sağlar"],
+  ["<code>x:DataType</code>", "Binding kullanan elemanda", "Binding’leri derleme anında kontrol eder (Hafta 6)"]
+]],
+
+["h", `Attached property`],
+["p", `<code>&lt;Button Grid.Row="2" /&gt;</code> satırında Grid.Row, Button’ın bir property’si değildir. Bu bir <strong>attached property</strong>’dir: çocuk eleman üzerine yazılır ama onu okuyan parent’tır (Grid). Buton “ben 2. satırdayım” bilgisini taşır, Grid de yerleştirme sırasında bu bilgiyi okur. Diğer örnekler: <code>Grid.Column</code>, <code>Grid.ColumnSpan</code>, <code>Shell.NavBarIsVisible</code>, <code>VisualStateManager.VisualStateGroups</code>.`],
+
+["h", `Layout nasıl çalışır?`],
+["p", `Her layout iki geçişte çalışır ve sonra çizilir: <strong>Measure → Arrange → Render</strong>. Measure’da parent her çocuğa “ne kadar yer istersin?” diye sorar. Arrange’da parent her çocuğa nereye yerleşeceğini ve ne kadar yer alacağını <strong>kendisi</strong> söyler. Çocuk pozisyonunu asla kendisi seçmez.`],
+["p", `Bunun iki sonucu var. Birincisi, <code>WidthRequest</code> bir emir değil bir <strong>istektir</strong>; parent daha az yer verebilir. İkincisi, çok derin iç içe layout’lar yavaştır, çünkü her değişiklikte tüm katmanlar yeniden ölçülür.`],
+["p", `Bir kontrolün kendisine verilen alanın içinde nasıl duracağını <code>HorizontalOptions</code> ve <code>VerticalOptions</code> belirler: <strong>Start</strong>, <strong>Center</strong>, <strong>End</strong> veya <strong>Fill</strong>. Çoğu kontrolde varsayılan Fill’dir; butonun tüm genişliği kaplamasının sebebi budur. VerticalStackLayout içinde VerticalOptions’ın etkisi yoktur, çünkü stack her çocuğa sadece istediği yüksekliği verir.`],
+
+["h", `Boşluklar: Margin, Padding, Spacing`],
+["p", `<strong>Margin</strong> bir kontrolün <strong>dışındaki</strong> boşluktur. <strong>Padding</strong> bir container’ın <strong>içindeki</strong> boşluktur (kenar ile içerik arası). <strong>Spacing</strong> ise stack ya da grid çocukları arasındaki boşluktur.`],
+["tbl", ["Yazım", "Anlamı"], [
+  ["<code>\"20\"</code>", "Dört taraf 20"],
+  ["<code>\"20,10\"</code>", "Yatay (sol ve sağ) 20, dikey (üst ve alt) 10"],
+  ["<code>\"5,10,15,20\"</code>", "Sol, üst, sağ, alt"]
+]],
+
+["h", `Stack layout’lar`],
+["p", `<code>VerticalStackLayout</code> çocukları alt alta, <code>HorizontalStackLayout</code> yan yana dizer. Her çocuk istediği kadar yer alır. Stack’ler kendileri kaydırılmaz; içerik ekrandan uzunsa ScrollView ile sarmalanır. Stack’leri iç içe koyarak tablo benzeri bir yapı kurmak yerine Grid kullanılır. Eski <code>StackLayout Orientation="..."</code> hâlâ çalışır ama daha yavaştır.`],
+
+["h", `Grid`],
+["p", `Grid neredeyse her layout ihtiyacını karşılar. Satır ve sütunların boyutu üç şekilde verilir:`],
+["tbl", ["Boyut", "Anlamı", "Ne zaman"], [
+  ["<code>Auto</code>", "İçeriği kadar", "Başlık, toolbar, bir alanın üstündeki label"],
+  ["<code>*</code>", "Kalan alanı paylaş; <code>2*</code> iki pay alır", "Ekranı doldurması gereken alan"],
+  ["Sayı (<code>180</code>)", "Tam o kadar birim", "Boyutu bilinen bir ikon ya da görsel"]
+]],
+["c", `<Grid RowDefinitions="Auto, *, Auto"
+      ColumnDefinitions="*, *"
+      Padding="16" RowSpacing="12" ColumnSpacing="12">
+
+    <Label Text="Derslerim" Grid.ColumnSpan="2" />
+
+    <CollectionView Grid.Row="1" Grid.ColumnSpan="2" />
+
+    <Button Text="Kaydet" Grid.Row="2" Grid.Column="0" />
+    <Button Text="İptal"  Grid.Row="2" Grid.Column="1" />
+</Grid>`, "xaml"],
+["p", `<code>RowDefinitions="Auto, *, Auto"</code> en faydalı satırdır: üstte içeriği kadar bir başlık, ortada kalan alanı dolduran bir gövde, altta içeriği kadar bir alt bilgi. Grid.Row ve Grid.Column verilmeyen bir çocuk 0. satır ve 0. sütuna yerleşir.`],
+["tip", `“Her şey üst üste görünüyor” sorusunun cevabı neredeyse her zaman eksik bir <code>Grid.Row</code>’dur.`],
+
+["h", `Border ve ScrollView`],
+["p", `<code>Border</code> tek bir çocuğu çerçeveler; arka plan, kenar çizgisi ve yuvarlak köşe verir (<code>StrokeShape="RoundRectangle 18"</code>). <code>Frame</code> obsolete oldu, yerine Border kullanılır. <code>ScrollView</code> de tek çocuk alır ve ekrandan uzun içeriği kaydırır. Veri listeleri için ise döngüde çocuk eklemek yerine CollectionView kullanılır (Hafta 6).`],
+
+["h", `Kontroller`],
+["p", `Temel 10 kontrol: <strong>Label</strong> (sadece metin gösterir), <strong>Button</strong> (Clicked), <strong>Entry</strong> (tek satırlık girdi), <strong>Editor</strong> (çok satırlık girdi), <strong>Image</strong>, <strong>Border</strong>, <strong>CheckBox</strong>, <strong>Switch</strong>, <strong>Slider</strong> ve <strong>Picker</strong> (açılır liste).`],
+["p", `Entry ile ilgili önemli noktalar: <code>Placeholder</code> bir label değildir, yazı yazılınca kaybolur ve ekran okuyucular için yetersizdir; bu yüzden alanın üstüne ayrı bir Label konur. <code>Keyboard="Numeric"</code> sayı klavyesi açar. <code>TextChanged</code> her tuşta, <code>Completed</code> ise Enter’a basıldığında tetiklenir.`],
+
+["h", `Events`],
+["p", `Event, <strong>senin yazdığın ama başkasının (framework’ün) çağırdığı</strong> bir metottur. İmzası sabittir: <code>(object sender, EventArgs e)</code>. <code>sender</code>, olayı tetikleyen kontroldur.`],
+["p", `Bu sayede on rakam butonu tek bir handler’a bağlanabilir; hangisine basıldığı sender’dan anlaşılır:`],
+["c", `<Button Text="7" Clicked="OnDigitClicked" />
+<Button Text="8" Clicked="OnDigitClicked" />
+<Button Text="÷" Clicked="OnOperatorClicked" CommandParameter="/" />`, "xaml"],
+["c", `private void OnDigitClicked(object sender, EventArgs e)
+{
+    var button = (Button)sender;            // as Button başarısız olursa null döner
+    _calc.EnterDigit(button.Text[0]);
+    UpdateDisplay();
+}
+
+private void OnOperatorClicked(object sender, EventArgs e)
+{
+    var button = (Button)sender;
+    char op = ((string)button.CommandParameter)[0];   // görünen "÷" değil, anlam "/"
+    _calc.SetOperator(op);
+    UpdateDisplay();
+}`],
+["p", `<strong>Görünüm ve anlam ayrıdır.</strong> Butonun üzerinde “÷” yazması bir görünüm kararıdır; kod bu yazıyı okumak yerine <code>CommandParameter="/"</code> ile anlamı taşır. Böylece buton yazısı çevrilse ya da ikonla değiştirilse bile kod çalışmaya devam eder.`],
+["p", `Handler XAML’da (<code>Clicked="OnX"</code>, tercih edilen yol, derleyici kontrol eder) ya da C#’ta (<code>button.Clicked += OnX;</code>, kodda oluşturulan kontroller için) bağlanabilir. C#’ta bağlanan bir handler işi bitince <code>-=</code> ile çözülmelidir; aksi halde bellek sızıntısı oluşabilir. Handler’lar hızlı olmalıdır, çünkü handler çalışırken event loop bekler ve arayüz donar.`],
+
+["h", `Hesap makinesi: davranışı sayfadan ayırmak`],
+["p", `Derste yapılan hesap makinesinin en önemli dersi, tüm mantığın ayrı bir <code>Calculator.cs</code> sınıfında olmasıdır. Bu sınıfta <code>using Microsoft.Maui</code> yoktur; aynı sınıf console’da, testte ya da bir sunucuda değişmeden çalışır. Sayfa ise sadece düğmeleri Calculator’a bağlar ve sonucu gösterir.`],
+["p", `Calculator’ın state’i: ekrandaki metin <code>_entry</code> (string, çünkü “1.” gibi yarım bir sayı gösterilebilmeli), biriken sonuç <code>_accumulator</code> (double), bekleyen işlem <code>_pendingOp</code> (char?, null ise bekleyen işlem yok), yeni sayı başlayıp başlamadığını tutan <code>_entryIsFresh</code> (bool) ve <code>_hasError</code>.`],
+["p", `Calculator nesnesi sayfada <code>private readonly</code> bir field’dır. Handler’ın içinde oluşturulsaydı her tıklamada sıfırdan başlardı.`],
+["tbl", ["Giriş", "Sonuç", "Neden"], [
+  ["<code>1 + 2 + 3 =</code>", "6", "İkinci +, bekleyen ilk işlemi uygular"],
+  ["<code>2 + 3 × 4 =</code>", "20", "Basit hesap makinesinde işlem önceliği yok"],
+  ["<code>9 ÷ 0</code>", "Infinity", "double sıfıra bölmede exception atmaz; <code>double.IsInfinity</code> ile kontrol edilir"],
+  ["<code>0 ÷ 0</code>", "NaN", "<code>double.IsNaN</code> ile kontrol edilir"],
+  ["<code>0.1 + 0.2</code>", "0.30000000000000004", "İkilik sistem; göstermeden önce yuvarla"],
+  ["Türkçe Windows’ta <code>3.5</code>", "35 ya da hata", "Ondalık ayraç virgül; <code>CultureInfo.InvariantCulture</code> kullan"]
+]],
+["p", `Bu yapının bilinçli bir zayıflığı var: sekiz handler’ın her biri <code>UpdateDisplay()</code> çağırmak zorunda. Biri unutulursa mantık doğrudur ama ekran yanlıştır. Hafta 6’daki data binding tam olarak bu sorunu çözer.`],
+
+["h", `Kaynaklar, stiller ve tema`],
+["p", `Bir renk ya da stil üç yerde tanımlanabilir: doğrudan kontrolün üzerinde, sayfanın <code>ContentPage.Resources</code>’ında (sadece o sayfa) veya <code>App.xaml</code>’daki <code>Application.Resources</code>’ta (tüm uygulama).`],
+["tip", `Proje rubriğindeki kural: ResourceDictionary dışında hiçbir yerde hex renk kodu olmayacak.`],
+["c", `<Application.Resources>
+    <Color x:Key="Primary">#512BD4</Color>
+    <Color x:Key="PanelLight">#F2EEFF</Color>
+    <Color x:Key="PanelDark">#2A2452</Color>
+
+    <!-- explicit: sadece isimle istenen butonlara -->
+    <Style x:Key="DigitKey" TargetType="Button">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+    </Style>
+
+    <!-- BasedOn: DigitKey'in her şeyini al, birini değiştir -->
+    <Style x:Key="OperatorKey" TargetType="Button" BasedOn="{StaticResource DigitKey}">
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <!-- implicit (x:Key yok): kapsamdaki TÜM Label'lara -->
+    <Style TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+</Application.Resources>`, "xaml"],
+["p", `Kullanımı: <code>&lt;Button Style="{StaticResource DigitKey}" /&gt;</code>. x:Key’i olmayan bir stil <strong>implicit</strong>’tir ve kapsamındaki o tipteki tüm kontrollere uygulanır. x:Key’i olan <strong>explicit</strong>’tir ve sadece isimle istenene uygulanır. <strong>BasedOn</strong> stiller arasında kalıtım sağlar.`],
+["p", `Light ve dark tema için <strong>AppThemeBinding</strong> kullanılır. Sistem teması değiştiğinde renk uygulama yeniden başlamadan güncellenir:`],
+["c", `<Border BackgroundColor="{AppThemeBinding Light={StaticResource PanelLight},
+                                           Dark={StaticResource PanelDark}}" />`, "xaml"],
+["p", `Her iki tema da test edilmelidir; yazının arka planla kontrastı rubrikte puanlanır.`]
+],
+// ===== Hafta 6 =====
+[
+["h", `Çözülen problem`],
+["p", `Hesap makinesinde her handler <code>UpdateDisplay()</code> çağırmak zorundaydı; biri unutulunca ekran yanlış kalıyordu. MVVM’in cevapladığı soru şu: <strong>ekran bir şeyin değiştiğini, kimse bunu söyleyen satırı yazmadan nasıl öğrenir?</strong> Cevap data binding’dir. Ekranın durumu düz bir C# nesnesinde (ViewModel) tutulur ve ekran bu nesneyi kendiliğinden takip eder.`],
+
+["h", `Üç katman ve tek kural`],
+["tbl", ["Katman", "Örnek", "Ne bilir"], [
+  ["Model", "Contact, IContactRepository, InMemoryContactRepository", "Hiçbir şeyi bilmez; en alttadır"],
+  ["ViewModel", "ContactsViewModel", "Model’i bilir. View’ın var olduğunu bilmez; içinde Label ya da Button yoktur"],
+  ["View", "MainPage.xaml ve .xaml.cs", "ViewModel’i binding ile bilir. Code-behind sadece BindingContext’i kurar"]
+]],
+["p", `<strong>Oklar sadece aşağı gösterir.</strong> ViewModel View’ı asla çağırmaz; sadece kendi property’sini değiştirir ve View bunu fark eder. Doğru katmanda olup olmadığını test etmenin yolu: MainPage.xaml’ı silsen ViewModel hâlâ derlenir mi?`],
+["tbl", ["Bu bilgi", "Hangi katman?"], [
+  ["Bir kişinin telefon numarası; “kişinin adı olmalı” kuralı", "Model"],
+  ["Save butonu aktif mi; arama kutusundaki metin; “Ada ile eşleşen 23 kişi”", "ViewModel"],
+  ["Butonun mor ve 44pt olması; listenin kayması", "View"]
+]],
+["tip", `En çok yanlış yapılan: “Save aktif mi?” bir ViewModel sorusudur. View sadece cevabı gösterir.`],
+
+["h", `Binding`],
+["p", `<strong>BindingContext</strong>, sayfadaki binding’lerin isimleri hangi nesnede arayacağını söyler. Constructor’da bir kez kurulur ve ağaçta aşağıya miras kalır; sayfadaki her kontrol aynı nesneye bakar.`],
+["c", `public MainPage(ContactsViewModel viewModel)
+{
+    InitializeComponent();
+    BindingContext = viewModel;
+}`],
+["c", `<Label Text="{Binding StatusMessage}" />
+<Label Text="{Binding SelectedContact.Phone}" />
+<Label Text="{Binding Email, TargetNullValue='e-posta yok'}" />
+<Label Text="{Binding Contacts.Count, StringFormat='{0} kişi'}" />
+<Entry Text="{Binding FirstName}" />`, "xaml"],
+["tbl", ["Mode", "Yön", "Varsayılan olduğu yerler"], [
+  ["OneWay", "ViewModel → kontrol", "Label.Text ve çoğu property"],
+  ["TwoWay", "ViewModel ⇄ kontrol", "Entry.Text, SearchBar.Text, Switch.IsToggled, CollectionView.SelectedItem"],
+  ["OneTime", "Bir kez", "Hiçbir yerde varsayılan değil"]
+]],
+
+["h", `INotifyPropertyChanged`],
+["p", `İlk sürpriz şudur: düz bir <code>{ get; set; }</code> property’yi değiştirmek ekranı güncellemez. .NET property’leri izlemez; birinin “değiştim” diye bağırması gerekir. Bunun sözleşmesi <code>INotifyPropertyChanged</code> interface’idir ve tek bir üyesi vardır: <code>PropertyChanged</code> event’i. Elle yazımı şöyledir:`],
+["c", `public class ContactsViewModel : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private string _firstName = "";
+    public string FirstName
+    {
+        get => _firstName;
+        set
+        {
+            if (_firstName == value) return;   // guard: TwoWay'de sonsuz döngüyü önler
+            _firstName = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+}`],
+["p", `<code>[CallerMemberName]</code> property’nin adını otomatik olarak doldurur. <code>?.Invoke</code> ise dinleyen yoksa patlamayı önler. Her property için bunu yazmak zahmetli olduğu için <strong>CommunityToolkit.Mvvm</strong> kullanılır. Bu bir <strong>source generator</strong>’dır: yukarıdaki kodu derleme sırasında senin yerine üretir (reflection kullanmaz).`],
+["c", `public partial class ContactsViewModel : ObservableObject
+{
+    [ObservableProperty]
+    private string _firstName = "";     // → public string FirstName üretilir
+
+    partial void OnFirstNameChanged(string value)
+    {
+        // FirstName her değiştiğinde çalışır (isteğe bağlı hook)
+    }
+}`],
+["p", `Kurallar: class <code>partial</code> olmalı ve <code>ObservableObject</code>’ten türemeli. <code>_firstName</code> alanından <code>FirstName</code> property’si üretilir. Üretilen kodda <code>OnFirstNameChanged</code> gibi partial hook’lar vardır; uygularsan çalışır, uygulamazsan derleyici onları tamamen siler.`],
+
+["h", `x:DataType ve compiled binding`],
+["p", `Normal binding’de <code>{Binding FirstNme}</code> gibi bir yazım hatası sessizce hiçbir şey göstermez. Sayfaya <code>x:DataType="vm:ContactsViewModel"</code> eklendiğinde binding’ler <strong>derleme anında</strong> kontrol edilir: yazım hataları build hatası olur, IntelliSense çalışır ve binding daha hızlı çalışır. Her sayfaya ve her DataTemplate’e eklenmelidir.`],
+["c", `<ContentPage xmlns:vm="clr-namespace:AddressBook.ViewModels"
+             xmlns:models="clr-namespace:AddressBook.Models"
+             x:DataType="vm:ContactsViewModel">`, "xaml"],
+
+["h", `Listeler: ObservableCollection ve CollectionView`],
+["p", `<code>List&lt;T&gt;</code>’ye eklenen bir elemanı kimse fark etmez. <code>ObservableCollection&lt;T&gt;</code> ise ekleme ve silme işlemlerini <code>INotifyCollectionChanged</code> ile bildirir ve liste ekranda kendiliğinden güncellenir. Dikkat: ObservableCollection listenin <strong>kendisindeki</strong> değişikliği bildirir, bir elemanın <strong>içindeki</strong> değişikliği (Contact.Phone) bildirmez. Liste yenilenirken koleksiyonu yeniden atamak yerine <code>Clear()</code> ve <code>Add()</code> kullanılır.`],
+["p", `Listeyi göstermek için <strong>CollectionView</strong> kullanılır; ekrandan çıkan satırları yeniden kullanır (recycling). ListView deprecated’dır.`],
+["c", `<CollectionView ItemsSource="{Binding Contacts}"
+                SelectedItem="{Binding SelectedContact}"
+                SelectionMode="Single"
+                EmptyView="Henüz kişi yok.">
+    <CollectionView.ItemTemplate>
+        <DataTemplate x:DataType="models:Contact">
+            <Grid ColumnDefinitions="*, Auto" Padding="12">
+                <VerticalStackLayout>
+                    <Label Text="{Binding FullName}" />
+                    <Label Text="{Binding Phone}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Sil"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ContactsViewModel}},
+                                          Path=DeleteCommand}"
+                        CommandParameter="{Binding .}" />
+            </Grid>
+        </DataTemplate>
+    </CollectionView.ItemTemplate>
+</CollectionView>`, "xaml"],
+["p", `<strong>DataTemplate bir satırı tarif eder.</strong> Template’in içinde BindingContext artık ViewModel değil, o satırın Contact nesnesidir. Bu yüzden template’in kendi <code>x:DataType</code> değeri vardır. Satırdaki Sil butonu ViewModel’deki bir command’a ihtiyaç duyar; ViewModel’e çıkmak için <code>RelativeSource AncestorType</code> kullanılır. <code>{Binding .}</code> satırın nesnesinin kendisidir ve command’a parametre olarak gider.`],
+["p", `Bir listenin dört durumu vardır: <strong>loading</strong> (ActivityIndicator, IsBusy’ye bağlı), <strong>empty</strong> (“hiç kişi yok” ile “aramaya uyan kişi yok” iki farklı boş durumdur), <strong>full</strong> ve <strong>broken</strong> (hata, Hafta 7).`],
+
+["h", `Command`],
+["p", `Event’in handler’ı sayfada olmak zorundadır, çünkü event kontrolün bir üyesidir. <strong>Command ise bindable bir property’dir</strong>; bu yüzden ViewModel’de yaşayabilir ve butona binding ile bağlanır. Sonuç olarak MainPage.xaml.cs birkaç satıra iner ve hiçbir karar içermez.`],
+["p", `Command’ın sözleşmesi <code>ICommand</code>’dır (System.Windows.Input, yani MAUI’ye değil .NET’e ait): <code>Execute</code> işi yapar, <code>CanExecute</code> şu an yapılıp yapılamayacağını söyler, <code>CanExecuteChanged</code> ise “tekrar sor” sinyalidir. Butona bağlı command’ın CanExecute’u false döndüğünde buton kendini griler; kimse IsEnabled’ı elle ayarlamaz.`],
+["c", `[RelayCommand]
+private void New() { ... }                        // → NewCommand
+
+[RelayCommand]
+private async Task LoadAsync() { ... }            // → LoadCommand (Async eki düşer)
+
+[RelayCommand]
+private async Task DeleteAsync(Contact c) { ... } // → DeleteCommand, CommandParameter = c`],
+["p", `Async bir command (<code>IAsyncRelayCommand</code>) çalışırken gelen ikinci tıklamayı yok sayar.`],
+["h", `Save butonu: üç parça`],
+["c", `[ObservableProperty]
+[NotifyCanExecuteChangedFor(nameof(SaveCommand))]   // 3: değişince butona "tekrar sor" de
+private string _firstName = "";
+
+private bool CanSave() =>                            // 2: kural
+    !string.IsNullOrWhiteSpace(FirstName);
+
+[RelayCommand(CanExecute = nameof(CanSave))]         // 1: command'ı kurala bağla
+private async Task SaveAsync() { ... }`],
+["tip", `Üçüncü parça unutulursa ilginç bir hata oluşur: buton boş formda doğru şekilde gri görünür, ama kullanıcı yazmaya başlayınca da <strong>hiç aktifleşmez</strong>. Çünkü buton CanExecute’u sadece bir kez sormuştur.`],
+
+["h", `Dependency injection`],
+["c", `// MauiProgram.cs
+builder.Services.AddSingleton<IContactRepository, InMemoryContactRepository>();
+builder.Services.AddSingleton<ContactsViewModel>();
+builder.Services.AddSingleton<MainPage>();`],
+["p", `İlk satırın anlamı: “biri IContactRepository isterse ona bir InMemoryContactRepository ver.” ViewModel bu interface’i constructor’ında ister, sayfa da ViewModel’i. Hiçbir yerde <code>new</code> yazılmaz; nesneleri DI container oluşturur ve birbirine bağlar. <strong>Singleton</strong> uygulama boyunca tek bir nesne, <strong>Transient</strong> her istekte yeni bir nesne demektir. Bir kayıt unutulursa uygulama açılır açılmaz çöker ve hata mesajı eksik tipi söyler.`],
+
+["h", `Address book akışı`],
+["p", `Form alanları (FirstName, Phone...) seçili Contact nesnesine değil, ViewModel’e aittir. Doğrudan seçili kişiye bağlansaydı, kullanıcı yazarken listedeki kişi değişir ve İptal imkansız olurdu.`],
+["p", `Kullanıcı listede bir satıra dokunduğunda şu zincir çalışır: CollectionView SelectedItem’ı ayarlar → TwoWay binding SelectedContact’ı günceller → <code>OnSelectedContactChanged</code> hook’u dört form property’sini doldurur → dört PropertyChanged olayı tetiklenir → dört Entry güncellenir. Bu zincirin hiçbir adımı elle yazılmadı.`],
+["c", `partial void OnSelectedContactChanged(Contact? value)
+{
+    if (value is null) return;
+    FirstName = value.FirstName;
+    LastName = value.LastName;
+    Phone = value.Phone;
+    Email = value.Email ?? "";
+}
+
+// Canlı arama: tek satır
+partial void OnSearchTextChanged(string value) => LoadCommand.Execute(null);`],
+["c", `[RelayCommand]
+private async Task LoadAsync()
+{
+    if (IsBusy) return;              // çift yüklemeyi engelle
+    IsBusy = true;
+    try
+    {
+        var items = await _repository.SearchAsync(SearchText);
+        Contacts.Clear();
+        foreach (var c in items) Contacts.Add(c);
+    }
+    finally
+    {
+        IsBusy = false;              // exception olsa bile spinner kapanır
+    }
+}`],
+["p", `Düzenlenmekte olan kişi silinirse form da temizlenmelidir; aksi halde sonraki Save silinen kişiyi geri oluşturur.`],
+
+["h", `Binding çalışmıyorsa`],
+["ul", [
+  `BindingContext kuruldu mu?`,
+  `İsim doğru yazılmış mı ve bir <strong>public property</strong> mi (field değil)?`,
+  `Class PropertyChanged yayıyor mu (ObservableObject, [ObservableProperty])?`,
+  `Liste List mi, ObservableCollection mı?`,
+  `DataTemplate içinde doğru x:DataType var mı?`,
+  `x:DataType ekleyip hatayı derleme anına taşı; <code>builder.Logging.AddDebug();</code> ile çıktıdaki binding uyarılarını oku.`
+]]
+],
+// ===== Hafta 7 =====
+[
+["h", `Veri nerede yaşar?`],
+["p", `Hafta 6’daki InMemoryContactRepository veriyi RAM’deki bir listede tutuyordu; uygulama kapanınca her şey gidiyordu. Telefonda bu daha da ciddidir: işletim sistemi arka plandaki bir uygulamayı bellek gerektiğinde her an durdurabilir.`],
+["p", `Mobil uygulamalar bir <strong>sandbox</strong> içinde çalışır: her uygulamanın kendine ait özel bir klasörü vardır, başka uygulamalar onu okuyamaz ve uygulama kaldırılınca klasör de silinir. MAUI bu klasörlere platformdan bağımsız erişim verir:`],
+["tbl", ["Yer", "Ne için"], [
+  ["<code>FileSystem.AppDataDirectory</code>", "Kaybolursa kullanıcının üzüleceği veriler; yedeklenir. <strong>Veritabanı buraya.</strong>"],
+  ["<code>FileSystem.CacheDirectory</code>", "Yeniden üretilebilen veriler; işletim sistemi silebilir, yedeklenmez"],
+  ["<code>Preferences</code>", "Birkaç küçük ayar (key/value): “karanlık mod açık”"],
+  ["<code>FileSystem.OpenAppPackageFileAsync</code>", "Uygulamayla birlikte gelen salt okunur dosyalar (örnek veri, şablon)"]
+]],
+["c", `Preferences.Set("theme", "dark");
+string theme = Preferences.Get("theme", "light");   // ikinci parametre varsayılan`],
+["p", `Karar kuralı: <strong>“bana şu koşula uyanları ver” diyecek olursan bir veritabanı istiyorsun.</strong> Tek bir değer için Preferences yeterlidir. Birkaç yüz satıra kadar bir JSON dosyası iş görür, ama her değişiklikte tüm dosya okunup yazılır. Büyüyen, aranan ve satır satır düzenlenen listeler için SQLite kullanılır.`],
+
+["h", `SQLite nedir?`],
+["p", `<strong>SQLite bir sunucu değil, bir kütüphane ve tek bir dosyadır.</strong> Kurulum, port, şifre ya da ağ bağlantısı yoktur; veritabanı uygulamanın klasöründeki bir dosyadır. Buna rağmen gerçek SQL, index ve transaction (bir grup işlemin ya tamamının ya da hiçbirinin uygulanması) destekler. Dünyada en yaygın kullanılan veritabanıdır; her telefonda ve tarayıcıda bulunur.`],
+
+["h", `sqlite-net ve model`],
+["p", `Derste <code>sqlite-net-pcl</code> paketinin <strong>1.11.285</strong> sürümü kullanılır. İnternetteki çoğu örnekte geçen 1.9.172, güvenlik açığı olan bir bağımlılık getirir ve <strong>NU1903</strong> uyarısı verir; bu uyarıyla teslim puan kaybettirir. Ders: CVE içeren bir uyarıyı okumak ve paketi güncellemek.`],
+["c", `using SQLite;
+
+[Table("contacts")]
+public class Contact
+{
+    [PrimaryKey, AutoIncrement]
+    public int Id { get; set; }
+
+    [NotNull, MaxLength(60)]
+    public string FirstName { get; set; } = "";
+
+    [MaxLength(60)]
+    public string LastName { get; set; } = "";
+
+    [Indexed]
+    public string Phone { get; set; } = "";
+
+    public string? Email { get; set; }
+
+    [Ignore]
+    public string FullName => $"{FirstName} {LastName}";
+}`],
+["tbl", ["Attribute", "Anlamı"], [
+  ["<code>[Table(\"contacts\")]</code>", "Tablonun adı"],
+  ["<code>[PrimaryKey, AutoIncrement]</code>", "Id’yi SQLite atar ve hiçbir zaman 0 üretmez; bu yüzden <code>Id == 0</code> “hiç kaydedilmedi” anlamına gelir"],
+  ["<code>[Indexed]</code>", "Sık aranan kolon için index; arama hızlanır"],
+  ["<code>[NotNull]</code>, <code>[MaxLength]</code>", "Kısıt veritabanının kendisinde; gelecekteki bir hata bile kötü veri yazamaz"],
+  ["<code>[Ignore]</code>", "Hesaplanan property tabloya kolon olarak girmez"]
+]],
+["p", `Bu yaklaşımın dürüst bir bedeli var: <code>Contact.cs</code> artık <code>using SQLite;</code> içeriyor, yani model hangi veritabanı kütüphanesinin seçildiğini biliyor. Daha “saf” alternatif, veritabanı için ayrı bir kayıt sınıfı tutup ikisi arasında dönüşüm (mapping) yapmaktır. Bu boyuttaki bir uygulamada bunu kimse yapmaz; bilinçli bir takastır.`],
+
+["h", `Bağlantı: bir kez ve geç`],
+["c", `public class SqliteContactRepository : IContactRepository
+{
+    private readonly string _databasePath;
+    private readonly SemaphoreSlim _lock = new(1, 1);
+    private SQLiteAsyncConnection? _db;
+
+    public SqliteContactRepository(string databasePath)
+    {
+        _databasePath = databasePath;      // dosya burada açılmıyor
+    }
+
+    private async Task<SQLiteAsyncConnection> ConnectAsync()
+    {
+        if (_db is not null) return _db;   // hızlı yol
+
+        await _lock.WaitAsync();
+        try
+        {
+            if (_db is not null) return _db;          // ikinci kontrol
+            var db = new SQLiteAsyncConnection(_databasePath);
+            await db.CreateTableAsync<Contact>();     // yoksa oluşturur, varsa bir şey yapmaz
+            await SeedIfEmptyAsync(db);
+            _db = db;
+            return _db;
+        }
+        finally
+        {
+            _lock.Release();
+        }
+    }
+}`],
+["p", `Bağlantı constructor’da açılmaz, çünkü constructor <code>await</code> edemez ve dosya açmak hata verebilir. Bunun yerine ilk ihtiyaç duyulduğunda açılır (lazy). <code>SemaphoreSlim(1, 1)</code> aynı anda sadece bir çağıranı içeri alır. Kilidin içindeki <strong>ikinci null kontrolü</strong>, iki çağıranın birlikte ilk kontrolü geçip ikinci bir bağlantı açmasını engeller. Veritabanı yolu constructor parametresidir: uygulama gerçek yolu, testler geçici bir dosya verir.`],
+
+["h", `Okumak`],
+["c", `var all = await db.Table<Contact>()
+    .OrderBy(c => c.FirstName)
+    .ThenBy(c => c.LastName)
+    .ToListAsync();
+
+var some = await db.Table<Contact>()
+    .Where(c => c.Phone.Contains("0532"))
+    .ToListAsync();
+
+Contact one = await db.GetAsync<Contact>(id);      // yoksa exception
+Contact? maybe = await db.FindAsync<Contact>(id);  // yoksa null
+int count = await db.Table<Contact>().CountAsync();
+
+var byName = await db.QueryAsync<Contact>(
+    "SELECT * FROM contacts WHERE LastName = ?", lastName);`],
+["p", `<code>Table&lt;T&gt;()</code> üzerindeki LINQ sorgusu SQL’e çevrilir; sıralama ve filtreleme veritabanında yapılır, 10.000 satır belleğe yüklenmez. Bu Hafta 3’teki deferred execution sayesinde mümkündür: sorgu bir tarif olduğu için kütüphane onu SQL’e çevirebilir.`],
+["tip", `Raw SQL’de değerler <code>?</code> parametresiyle verilir. <code>"... WHERE LastName = '" + lastName + "'"</code> gibi string birleştirmek <strong>SQL injection</strong> açığıdır.`],
+["p", `sqlite-net’in arka planda ürettiği SQL’i okuyabilmek yeterlidir: <code>CREATE TABLE IF NOT EXISTS</code>, <code>SELECT ... ORDER BY</code>, <code>INSERT INTO ... VALUES (?, ...)</code>, <code>UPDATE ... SET ... WHERE Id = ?</code>, <code>DELETE FROM ... WHERE Id = ?</code>.`],
+
+["h", `Yazmak`],
+["c", `public async Task SaveAsync(Contact contact)
+{
+    var db = await ConnectAsync();
+    if (contact.Id == 0)
+        await db.InsertAsync(contact);     // yeni satır; contact.Id burada dolar
+    else
+        await db.UpdateAsync(contact);
+}
+
+public async Task DeleteAsync(int id)
+{
+    var db = await ConnectAsync();
+    await db.DeleteAsync<Contact>(id);
+}
+
+private static async Task SeedIfEmptyAsync(SQLiteAsyncConnection db)
+{
+    if (await db.Table<Contact>().CountAsync() > 0) return;   // sadece ilk açılışta
+    await db.InsertAllAsync(new[] { new Contact { FirstName = "Ada" }, ... });
+}`],
+["p", `Insert mi Update mi kararını <strong>sen</strong> verirsin. Bu karar ters yazılırsa düzenlenen her kayıt yeni bir satır olarak eklenir; lab’da en sık görülen hata budur. <code>InsertOrReplaceAsync</code> bu kararı gizlediği için derste bilinçli olarak kullanılmadı. Seed işlemi sadece tablo boşsa yapılır; yoksa her açılışta örnek veriler tekrar eklenir.`],
+
+["h", `Tek satırlık değişim`],
+["c", `// MauiProgram.cs — önce
+builder.Services.AddSingleton<IContactRepository, InMemoryContactRepository>();
+
+// sonra
+string databasePath = Path.Combine(FileSystem.AppDataDirectory, "contacts.db3");
+builder.Services.AddSingleton<IContactRepository>(_ => new SqliteContactRepository(databasePath));`],
+["p", `Haftanın ana fikri budur: ViewModel’e ve XAML’a dokunulmadı. Ders bunu <code>git diff</code> ile kanıtlar: 4 dosya değişti (2’si yeni), 6 dosya hiç değişmedi. Bu, Hafta 3’teki dependency inversion’ın somut karşılığıdır: herkes interface’e bağımlı olduğu için uygulaması değiştiğinde kimse etkilenmedi.`],
+
+["h", `async ve await`],
+["p", `Hafta 6’da InMemory repository <code>Task.FromResult(...)</code> döndürüyordu; beklenecek bir şey yoktu ve await anında bitiyordu. Şimdi dosya okumak gerçekten zaman alıyor. Interface başından beri <code>Task</code> döndürdüğü için çağıranların hiçbiri değişmedi.`],
+["p", `<strong>await yeni bir thread oluşturmaz ve işi hızlandırmaz.</strong> Yaptığı şey şudur: metot o noktada askıya alınır ve kontrol çağırana döner. UI thread event loop’a geri döner ve ekranı çizmeye devam eder. Beklenen iş bitince metot <strong>UI thread’de</strong> kaldığı yerden devam eder. Yani async paralellik değildir; “herkesi bloklamadan bekleyebilirim” demektir.`],
+["tbl", ["İmza", "Ne zaman"], [
+  ["<code>async Task</code>", "Neredeyse her zaman. Çağıran await edebilir ve exception’ı görür"],
+  ["<code>async Task&lt;T&gt;</code>", "Değer döndürürken (<code>GetAllAsync</code>)"],
+  ["<code>async void</code>", "Sadece event handler’lar ve <code>OnAppearing</code> gibi lifecycle override’ları. Exception uygulamayı çökertir"]
+]],
+["c", `protected override async void OnAppearing()   // framework çağırıyor, void zorunlu
+{
+    base.OnAppearing();
+    await _viewModel.LoadCommand.ExecuteAsync(null);
+}`],
+["tip", `Bir Task’ı asla bloklayarak bekleme: <code>.Result</code>, <code>.Wait()</code> ve <code>.GetAwaiter().GetResult()</code> UI thread’de <strong>deadlock</strong> yapabilir, çalışsa bile ekranı dondurur. Derleyici bunu engellemez. Kural: <strong>async all the way up</strong>; await eden bir metodu çağıran metot da await eder, framework’ün çağırdığı yere kadar.`],
+
+["h", `Decorator`],
+["p", `Yükleme sırasında spinner’ın göründüğünü test etmek için derste bir <code>SlowContactRepository</code> yazıldı. Bu sınıf aynı interface’i uygular, içinde başka bir repository tutar, kısa bir süre bekler ve işi içerideki repository’ye devreder. Bu kalıba <strong>decorator</strong> denir; logging, caching ve retry için de kullanılır. Başka hiçbir dosya farkında olmaz, çünkü herkes sadece interface’i tanır.`],
+["c", `public class SlowContactRepository : IContactRepository
+{
+    private readonly IContactRepository _inner;
+    public SlowContactRepository(IContactRepository inner) { _inner = inner; }
+
+    public async Task<IReadOnlyList<Contact>> GetAllAsync()
+    {
+        await Task.Delay(1500);
+        return await _inner.GetAllAsync();
+    }
+    // diğer metotlar da aynı şekilde devreder
+}`],
+
+["h", `Hatalar ve kullanıcıya söylemek`],
+["tbl", ["Hata", "Ne yapılır"], [
+  ["Missing: dosya yok", "Aslında normal ilk açılış; dosya oluşturulur, tablolar kurulur, seed yapılır"],
+  ["Locked: başka bir bağlantı yazıyor", "Tek bir bağlantı nesnesi kullan"],
+  ["Corrupt: dosya geçersiz", "Kullanıcıya söyle, sıfırdan başlamayı öner"],
+  ["Out of date: eski sürümün dosyası", "En sık görülen ve senin yarattığın hata; migration gerekir"]
+]],
+["p", `try/catch nereye konmalı? <strong>Repository’ye değil.</strong> Hatayı yutup boş liste döndüren bir repository yalan söyler: “hiç kişi yok” ile “veritabanı bozuk” aynı görünür. Kural: <strong>repository fırlatır, ViewModel açıklar.</strong>`],
+["c", `try
+{
+    var items = await _repository.GetAllAsync();
+    Contacts.Clear();
+    foreach (var c in items) Contacts.Add(c);
+}
+catch (SQLiteException ex)
+{
+    ErrorMessage = "Kişiler yüklenemedi. Tekrar deneyebilirsin.";
+    Debug.WriteLine(ex);             // ayrıntı geliştirici için
+}
+finally
+{
+    IsBusy = false;
+}`],
+["p", `Kullanıcıya stack trace gösterilmez: hem işine yaramaz hem de veritabanı şemasını bir saldırgana anlatır. Bunun yerine kullanıcının dilinde neyin başarısız olduğu ve aynı LoadCommand’a bağlı bir “Tekrar dene” butonu gösterilir. Ekranın üç durumu vardır: <strong>loading</strong>, <strong>loaded</strong> ve <strong>failed</strong>. Projede “uygulama çöktü” ile “stack trace gösterdi” aynı puanı kaybettirir.`],
+
+["h", `Şema değişiklikleri`],
+["p", `<code>CreateTableAsync</code> sadece <strong>eksik kolonları ekler</strong> (<code>ALTER TABLE ... ADD COLUMN</code>); eski satırlar yeni kolonda varsayılan değeri alır. Bir kolonu yeniden adlandırmaz, tipini değiştirmez, silmez. Modelde <code>Phone</code>’u <code>PhoneNumber</code> yaparsan yeni ve boş bir PhoneNumber kolonu açılır; eski veri Phone kolonunda kalır ve artık okunmaz.`],
+["p", `Gerçek uygulamalar sürüm numaralı <strong>migration</strong>’lar kullanır: veritabanında bir sürüm numarası saklanır ve her sürüm için gereken SQL adımları sırayla uygulanır. Projede ise geliştirme sırasında uygulamayı silip temiz kurmak yeterlidir; bunu README’de belirtmek gerekir.`],
+["p", `Veritabanının içine bakmak için dosya yolu <code>Debug.WriteLine</code> ile yazdırılır ve dosya <strong>DB Browser for SQLite</strong> ile açılır. Android emülatöründen dosyayı almak için <code>adb exec-out run-as ...</code> kullanılabilir.`]
+]
+];
+
+// ---------- state ----------
+const STORE = "cet301-progress-v1";
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { progress = {}; }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) {} }
+let drafts = {};
+try { drafts = JSON.parse(localStorage.getItem(STORE + "-drafts") || "{}") || {}; } catch (e) { drafts = {}; }
+function saveDrafts() { try { localStorage.setItem(STORE + "-drafts", JSON.stringify(drafts)); } catch (e) {} }
+
+let currentTab = "summary";
+let mixedSet = null;
+
+// ---------- helpers ----------
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const KW = "abstract|as|async|await|base|bool|break|case|catch|char|class|const|decimal|default|double|else|enum|false|finally|for|foreach|get|if|in|init|int|interface|is|long|new|null|object|out|override|partial|private|protected|public|readonly|record|ref|return|sealed|set|static|string|switch|this|throw|true|try|using|var|virtual|void|while|with";
+const csRe = new RegExp(`(\\/\\/[^\\n]*|#[^\\n]*)|(\\$?"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])')|\\b(\\d+(?:\\.\\d+)?[mMdDfF]?)\\b|\\b(${KW})\\b|\\b([A-Z][A-Za-z0-9_]*)\\b`, "g");
+function hlCs(code) {
+  let out = "", last = 0, m;
+  csRe.lastIndex = 0;
+  while ((m = csRe.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? "com" : m[2] ? "str" : m[3] ? "num" : m[4] ? "kw" : "typ";
+    out += `<span class="${cls}">${esc(m[0])}</span>`;
+    last = csRe.lastIndex;
+  }
+  return out + esc(code.slice(last));
+}
+const xRe = /(<!--[\s\S]*?-->|\/\/[^\n]*)|("[^"]*")|(<\/?[\w.:]+)|([\w.:]+)(?==)/g;
+function hlXaml(code) {
+  let out = "", last = 0, m;
+  xRe.lastIndex = 0;
+  while ((m = xRe.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? "com" : m[2] ? "str" : m[3] ? "kw" : "typ";
+    out += `<span class="${cls}">${esc(m[0])}</span>`;
+    last = xRe.lastIndex;
+  }
+  return out + esc(code.slice(last));
+}
+const hl = (code, lang) => lang === "xaml" ? hlXaml(code) : hlCs(code);
+
+function weekScore(wi) {
+  const qs = WEEKS[wi].qs;
+  const right = qs.filter((_, qi) => progress[`w${wi}q${qi}`] === true).length;
+  return { right, total: qs.length };
+}
+
+// ---------- sidebar ----------
+function renderNav(active) {
+  const ul = document.getElementById("weeks");
+  ul.innerHTML = WEEKS.map((w, i) => {
+    const s = weekScore(i);
+    return `<li><a href="#hafta-${i + 1}" ${active === i ? 'aria-current="page"' : ""}>
+      <span class="n" data-short="">${i + 1}</span><span class="t">${w.title}</span>
+      <span class="p">${s.right}/${s.total} doğru</span></a></li>`;
+  }).join("") + `<li><a href="#karisik" ${active === "mix" ? 'aria-current="page"' : ""}>
+      <span class="n" data-short="Karışık">✦</span><span class="t">Karışık deneme</span>
+      <span class="p">Tüm haftalardan 10 soru</span></a></li>`;
+}
+
+// ---------- question ----------
+function questionHTML(q, key, from) {
+  const state = progress[key];
+  const answered = state !== undefined;
+  const chosen = progress[key + "c"];
+  const opts = q.opts.map((o, oi) => {
+    let cls = "opt";
+    if (answered) {
+      if (oi === q.a) cls += " right";
+      else if (oi === chosen) cls += " wrong";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" data-key="${key}" data-oi="${oi}" ${answered ? "disabled" : ""}>${esc(o)}</button>`;
+  }).join("");
+  const result = answered ? `<div class="console ${state ? "" : "miss"}" role="status">
+      <p class="verdict">${state ? "Doğru." : "Değil."} Çıktı:</p>
+      <pre class="out">${esc(q.out)}</pre>
+      <p>${q.why}</p>
+      <button class="retry" data-retry="${key}">Tekrar çöz</button></div>` : "";
+  return `<section class="q">
+    <div class="q-head"><p class="q-title">${q.t}</p>${from ? `<span class="from">${from}</span>` : ""}</div>
+    <pre class="code"><code>${hl(q.code, q.lang)}</code></pre>
+    <div class="opts">${opts}</div>${result}</section>`;
+}
+
+function taskHTML(t, key) {
+  const open = progress[key + "open"];
+  const hint = progress[key + "hint"];
+  return `<section class="q">
+    <div class="q-head"><p class="q-title">${t.t}</p></div>
+    <p class="task-body">${t.body}</p>
+    <textarea data-draft="${key}" spellcheck="false" aria-label="${t.t} için kodun" placeholder="Kodunu buraya yaz, sonra çözümle karşılaştır.">${esc(drafts[key] || "")}</textarea>
+    <div class="row">
+      <button class="btn sec" data-hint="${key}">${hint ? "İpucunu gizle" : "İpucu göster"}</button>
+      <button class="btn" data-sol="${key}">${open ? "Çözümü gizle" : "Çözümü göster"}</button>
+    </div>
+    ${hint ? `<div class="hint">${t.hint}</div>` : ""}
+    ${open ? `<pre class="code"><code>${hl(t.sol, t.lang)}</code></pre><p class="sol-note">${t.note}</p>` : ""}
+  </section>`;
+}
+
+function lessonHTML(blocks) {
+  return blocks.map(b => {
+    const [type, a, c] = b;
+    if (type === "h") return `<h2>${a}</h2>`;
+    if (type === "p") return `<p>${a}</p>`;
+    if (type === "c") return `<pre class="code"><code>${hl(a, c)}</code></pre>`;
+    if (type === "ul") return `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+    if (type === "tip") return `<div class="tip"><strong>Sınavda dikkat:</strong> ${a}</div>`;
+    if (type === "tbl") return `<div class="tbl-wrap"><table><thead><tr>${a.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${c.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return "";
+  }).join("");
+}
+
+// ---------- pages ----------
+function renderWeek(wi) {
+  const w = WEEKS[wi];
+  const s = weekScore(wi);
+  const tabs = [["summary", "Konu anlatımı"], ["read", `Ne yazdırır? (${s.right}/${s.total})`], ["write", `Kod yaz (${w.tasks.length})`]];
+  let body = "";
+  if (currentTab === "summary") body = `<article class="lesson">${lessonHTML(LESSONS[wi] || [])}
+    <div class="recap"><h2>Kısaca</h2><ul>${w.summary.map(x => `<li>${x}</li>`).join("")}</ul></div></article>`;
+  if (currentTab === "read") body = w.qs.map((q, qi) => questionHTML(q, `w${wi}q${qi}`)).join("");
+  if (currentTab === "write") body = w.tasks.map((t, ti) => taskHTML(t, `w${wi}t${ti}`)).join("");
+  document.getElementById("main").innerHTML = `
+    <p class="week-num">${wi + 1}</p>
+    <h1>${w.title}</h1>
+    <p class="lead">${w.lead}</p>
+    <div class="tabs" role="tablist">${tabs.map(([id, label]) =>
+      `<button role="tab" data-tab="${id}" aria-selected="${currentTab === id}">${label}</button>`).join("")}</div>
+    <div role="tabpanel">${body}</div>`;
+}
+
+function newMixed() {
+  const all = [];
+  WEEKS.forEach((w, wi) => w.qs.forEach((q, qi) => all.push([wi, qi])));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  mixedSet = all.slice(0, 10);
+  mixedSet.forEach(([wi, qi]) => { delete progress[`m${wi}_${qi}`]; delete progress[`m${wi}_${qi}c`]; });
+  save();
+}
+function renderMixed() {
+  if (!mixedSet) newMixed();
+  const done = mixedSet.filter(([wi, qi]) => progress[`m${wi}_${qi}`] !== undefined).length;
+  const right = mixedSet.filter(([wi, qi]) => progress[`m${wi}_${qi}`] === true).length;
+  document.getElementById("main").innerHTML = `
+    <p class="week-num">✦</p>
+    <h1>Karışık deneme</h1>
+    <p class="lead">Yedi haftadan rastgele 10 soru. Sınavdaki gibi hangi konudan geleceğini bilmeden çöz.</p>
+    <div class="mixed-bar"><span class="score">${right} / ${done} doğru</span>
+      <span>${10 - done} soru kaldı</span>
+      <button class="btn" id="newmix">Yeni 10 soru</button></div>
+    ${mixedSet.map(([wi, qi]) => questionHTML(WEEKS[wi].qs[qi], `m${wi}_${qi}`, `Hafta ${wi + 1}`)).join("")}`;
+}
+
+function route() {
+  const h = location.hash.replace("#", "");
+  if (h === "karisik") { renderNav("mix"); renderMixed(); return; }
+  const m = h.match(/^hafta-([1-7])$/);
+  const wi = m ? Number(m[1]) - 1 : 0;
+  renderNav(wi); renderWeek(wi);
+}
+function rerender() { route(); }
+
+// ---------- events ----------
+document.addEventListener("click", e => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  if (el.dataset.tab) { currentTab = el.dataset.tab; rerender(); return; }
+  if (el.dataset.oi !== undefined) {
+    const key = el.dataset.key, oi = Number(el.dataset.oi);
+    let q;
+    const wm = key.match(/^w(\d+)q(\d+)$/), mm = key.match(/^m(\d+)_(\d+)$/);
+    if (wm) q = WEEKS[+wm[1]].qs[+wm[2]];
+    if (mm) {
+      q = WEEKS[+mm[1]].qs[+mm[2]];
+      progress[`w${mm[1]}q${mm[2]}`] = oi === q.a; progress[`w${mm[1]}q${mm[2]}c`] = oi;
+    }
+    progress[key] = oi === q.a; progress[key + "c"] = oi;
+    save(); rerender(); return;
+  }
+  if (el.dataset.retry) { delete progress[el.dataset.retry]; delete progress[el.dataset.retry + "c"]; save(); rerender(); return; }
+  if (el.dataset.hint) { progress[el.dataset.hint + "hint"] = !progress[el.dataset.hint + "hint"]; save(); rerender(); return; }
+  if (el.dataset.sol) { progress[el.dataset.sol + "open"] = !progress[el.dataset.sol + "open"]; save(); rerender(); return; }
+  if (el.id === "newmix") { newMixed(); rerender(); return; }
+});
+document.addEventListener("input", e => {
+  if (e.target.dataset.draft) { drafts[e.target.dataset.draft] = e.target.value; saveDrafts(); }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Tüm cevaplar ve yazdığın kodlar silinsin mi?")) return;
+  progress = {}; drafts = {}; mixedSet = null; save(); saveDrafts(); rerender();
+});
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem(STORE + "-theme", root.dataset.theme); } catch (e) {}
+});
+try { const t = localStorage.getItem(STORE + "-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+window.addEventListener("hashchange", () => { currentTab = "summary"; route(); window.scrollTo(0, 0); });
+route();
+</script>
+</body>
+</html>
